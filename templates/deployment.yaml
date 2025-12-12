@@ -63,15 +63,15 @@ spec:
           {{- if or .Values.volumeMounts .Values.persistence.enabled }}
           # @TODO: Mount copyparty config file!
           volumeMounts:
-          {{- end }}
-          {{- if .Values.volumes }}
-          {{- range .Values.volumes }}
+            {{- if .Values.volumes }}
+              {{- range .Values.volumes }}
             - name: {{ .name }}-volume
               mountPath: {{ .mountPath }}
-          {{- end }}
-          {{- end }}
-          {{- with .Values.volumeMounts }}
+              {{- end }}
+            {{- end }}
+            {{- with .Values.volumeMounts }}
             {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
       {{- with .Values.extraContainers }}
         {{- toYaml . | nindent 8 }}

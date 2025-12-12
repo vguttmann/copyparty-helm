@@ -3,6 +3,8 @@ import string
 from re import sub
 import os
 import sys
+from typing import NamedTuple
+from typing import TypedDict
 
 # @TODO: Change on merge!
 sys.path.append('../')
@@ -62,10 +64,19 @@ def parseDefault(line):
     else:
         return ''
 
+class Group(NamedTuple):
+    arrayProps: list[str]
+    boolProps: list[str]
+
+class Config(TypedDict):
+    name: str
+    group: Group
+
 def createConfigMap():
     with open(COPYPARTY_MAIN) as copyparty:
         yamlContent = '    [global]\n'
         currentGroup = ''
+        groups = Config()
         for line in copyparty.readlines():
             if 'add_argument' in line:
                 if  'help sections' in line or '        ap2' in line:
@@ -74,27 +85,41 @@ def createConfigMap():
                     currentGroup = re.sub(r'\W', '_', camelCase((line.split('"')[1])))
 
                 else:
-                    entry = ''
                     parsedline = escapeAnsi(line)
+                    if currentGroup not in groups:
+                        groups[currentGroup] = Group([], [])
+
+                    group = groups[currentGroup]
+
                     if 'action="append"' in parsedline:
-                        entry = '    {{{{- if .Values.{group}.{value} }}}}\n'.format(group=currentGroup, value=getConfigKey(line))
-                        entry += '      {{{{- range .Values.{group}.{value} }}}}\n'.format(group=currentGroup, value=getConfigKey(line))
-                        entry += '      {value}: {{{{ . }}}}\n'.format(value=getConfigKey(line))
-                        entry += '    {{- end }}\n'
+                        group.arrayProps.append(getConfigKey(line))
                     elif 'action="store_true"' in parsedline:
-                        entry = '    {{{{- if .Values.{group}.{value} }}}}\n'.format(group=currentGroup, value=getConfigKey(line))
-                        entry += '      {value}\n'.format(value=getConfigKey(line))
-                        entry += '    {{- end }}\n'
-                    else: 
-                        entry = '    {{{{- if .Values.{group}.{value} }}}}\n'.format(group=currentGroup, value=getConfigKey(line))
-                        entry += '      {value}: {{{{ .Values.{group}.{value} }}}}\n'.format(group=currentGroup, value=getConfigKey(line))
-                        entry += '    {{- end }}\n'
-                    yamlContent += entry
+                        group.boolProps.append(getConfigKey(line))
+        entry = ''
+        for groupName, group in groups.items():
+            entry =  '    {{{{- range $k, $v := .Values.{groupName} }}}}\n'.format(groupName=groupName)
+            entry += '      {{- if $v }}\n'
+            if len(group.arrayProps) > 0:
+                entry += '        {{{{- if list {items} | has $k }}}}\n'.format(items=" ".join(["\"%s\"" % i for i in group.arrayProps]))
+                entry += '          {{- range $v }}\n'
+                entry += '      {{ $k }}: {{ . }}\n'
+                entry += '          {{- end }}\n'
+            if len(group.boolProps) > 0:
+                el = 'else if' if len(group.arrayProps) > 0 else 'if'
+                entry += '        {{{{- {el} and (list {items} | has $k) $v }}}}\n'.format(el=el, items=" ".join(["\"%s\"" % i for i in group.boolProps]))
+                entry += '      {{ $k }}\n'
+            if len(group.arrayProps) > 0 or len(group.boolProps) > 0:
+                entry += '        {{- else }}\n'
+            entry += '      {{ $k }}: {{ $v }}}\n'
+            if len(group.arrayProps) > 0 or len(group.boolProps) > 0:
+                entry += '        {{- end }}\n'
+            entry += '      {{- end }}\n'
+            entry += '    {{- end }}\n'
+            yamlContent += entry
         yamlContent = """apiVersion: v1
 kind: ConfigMap
 metadata:
   name: {{ include "copyparty-helm.fullname" . }}-config
-  namespace: {{ .Values.namespace | .Release.namespace }}
 
 data:
   copyparty.cfg: |
@@ -210,39 +235,64 @@ def createVolume():
     with open('values.yaml', 'a') as t:
         t.write(volflags)
 
+class VolflagGroup(NamedTuple):
+    arrayProps: list[str]
+    boolProps: list[str]
+    notFoundProps: list[str]
+
+class VolflagConfig(TypedDict):
+    name: str
+    group: VolflagGroup
+
 def createVolflagConfigMap():
     with open(COPYPARTY_MAIN) as copyparty:
         yamlContent = """    {{- range .Values.volumes }}
-        [{{ .httpURL }}]
+      [{{ .httpURL }}]
         {{ .mountPath }}
         accs:
-            {{ .permissions }}
+          {{ .permissions }}
         flags:\n"""
-
+        groups = VolflagConfig()
         for key in flagcats.keys():
             outerGroup = re.sub(r'\W', '_',camelCase(re.sub('\n.*', '', key)))
+            if outerGroup not in groups:
+                groups[outerGroup] = VolflagGroup([], [], [])
+            group = groups[outerGroup]
+
             for l2key in flagcats[key].keys():
                 if '=' in l2key:
                     l2key = l2key.split('=')[0]
                 variableType = getVariableType(l2key)
                 if variableType == 'BOOLEAN':
-                    entry = '      {{{{- if .volflags.{group}.{value} }}}}\n'.format(group=outerGroup, value=l2key)
-                    entry += '        {value}\n'.format(value=l2key)
-                    entry += '      {{- end }}\n'
+                    group.boolProps.append(l2key)
                 elif variableType == 'ARRAY':
-                    entry = '      {{{{- if .volflags.{group}.{value} }}}}\n'.format(group=outerGroup, value=l2key)
-                    entry += '        {{{{- range .volflags.{group}.{value} }}}}\n'.format(group=outerGroup, value=l2key)
-                    entry += '        {value}: {{{{ . }}}}\n'.format(value=l2key)
-                    entry += '      {{- end }}\n'
+                    group.arrayProps.append(l2key)
                 elif variableType == 'NOTFOUND':
-                    entry = '      {{{{- if .volflags.{group}.{value} }}}}\n'.format(group=outerGroup, value=l2key)
-                    entry += '        {{{{ .volflags.{group}.{value} }}}}\n'.format(group=outerGroup, value=l2key)
-                    entry += '      {{- end }}\n'
-                else:
-                    entry = '      {{{{- if .volflags.{group}.{value} }}}}\n'.format(group=outerGroup, value=l2key)
-                    entry += '        {value}: {{{{ .volflags.{group}.{value} }}}}\n'.format(group=outerGroup, value=l2key)
-                    entry += '      {{- end }}\n'
-                yamlContent += entry
+                    group.notFoundProps.append(l2key)
+        for groupName, group in groups.items():
+            entry =  '        {{{{- range $k, $v := .volflags.{groupName} }}}}\n'.format(groupName=groupName)
+            entry += '          {{- if $v }}\n'
+            if len(group.arrayProps) > 0:
+                entry += '            {{{{- if list {items} | has $k }}}}\n'.format(items=" ".join(["\"%s\"" % i for i in group.arrayProps]))
+                entry += '              {{- range $v }}\n'
+                entry += '          {{ $k }}: {{ . }}\n'
+                entry += '              {{- end }}\n'
+            if len(group.boolProps) > 0:
+                el = 'else if' if len(group.arrayProps) > 0 else 'if'
+                entry += '            {{{{- {el} and (list {items} | has $k) $v }}}}\n'.format(el=el, items=" ".join(["\"%s\"" % i for i in group.boolProps]))
+                entry += '          {{ $k }}\n'
+            if len(group.notFoundProps) > 0:
+                el = 'else if' if len(group.arrayProps) > 0 or len(group.boolProps) > 0 else 'if'
+                entry += '            {{{{- {el} and (list {items} | has $k) $v }}}}\n'.format(el=el, items=" ".join(["\"%s\"" % i for i in group.notFoundProps]))
+                entry += '          {{ $v }}\n'
+            if len(group.arrayProps) > 0 or len(group.boolProps) > 0 or len(group.notFoundProps) > 0:
+                entry += '            {{- else }}\n'
+            entry += '          {{ $k }}: {{ $v }}}\n'
+            if len(group.arrayProps) > 0 or len(group.boolProps) > 0 or len(group.notFoundProps) > 0:
+                entry += '            {{- end }}\n'
+            entry += '          {{- end }}\n'
+            entry += '        {{- end }}\n'
+            yamlContent += entry
         yamlContent += '    {{- end }}\n'
         with open('templates/configmap.yaml', 'a') as t:
             t.write(yamlContent)
