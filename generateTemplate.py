@@ -198,7 +198,8 @@ def createVolume():
     httpURL: /the/url/to/share/this/volume/on/
     mountPath: /the/actual/filesystem/path/
     existingClaim: ""
-    storageClass: "longhorn-nvme"
+    storageClass: ""
+    volumeName: ""
     resources:
       requests:
         storage: 2Gi

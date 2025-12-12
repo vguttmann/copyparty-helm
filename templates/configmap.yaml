@@ -373,7 +373,7 @@ data:
       {{- end }}
     {{- end }}
     {{- range .Values.volumes }}
-        [{{ .httpURL }}]
+      [{{ .httpURL }}]
         {{ .mountPath }}
         accs:
           {{ .permissions }}
