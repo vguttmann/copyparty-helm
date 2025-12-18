@@ -1,4 +1,5 @@
 {{- if .Values.volumes }}
+{{ $values := . }}
 {{- range .Values.volumes }}
 {{- if (not .useExistingClaim) }}
 apiVersion: v1
@@ -9,19 +10,17 @@ metadata:
     {{- toYaml . | nindent 4 }}
   {{- end }}
   labels:
-    {{- include "copyparty-helm.labels" . | nindent 4 }}
+    {{- include "copyparty-helm.labels" $values | nindent 4 }}
   name: {{ .name }}-pvc
-  namespace: {{ .Release.Namespace }}
 spec:
-  {{- with .Values.persistence.accessModes }}
-  accessModes: ReadWriteOnce
+  {{- with .accessModes }}
+  accessModes: .
   {{- end }}
   {{- with .storageClass }}
-    {{- if (eq "-" .) }}
-  storageClassName: ""
-    {{- else }}
   storageClassName: {{ . | quote }}
-    {{- end }}
+  {{- end }}
+  {{- with .volumeName }}
+  volumeName: {{ . | quote }}
   {{- end }}
   resources:
     requests:

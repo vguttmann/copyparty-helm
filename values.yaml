@@ -2,7 +2,6 @@
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
-namespace: copyparty
 replicaCount: 1
 image:
   # -- The docker image repository to use
@@ -78,34 +77,6 @@ ingress:
   #    hosts:
   #      - copyparty.local
 
-# -- This is to setup the persistence for the pod more information can be found here: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
-persistence:
-  # -- Enable persistence
-  enabled: false
-
-  # -- Actual Budget persistence annotations
-  annotations: {}
-
-  # -- Actual Budget persistence existing claim
-  existingClaim: ""
-
-  # -- Actual Budget persistence storage class
-  storageClass: ""
-
-  # -- Actual Budget persistence sub path
-  subPath: ""
-
-  # -- Actual Budget persistence volume mode
-  volumeMode: ""
-
-  # -- Actual Budget persistence access mode
-  accessModes:
-    - ReadWriteOnce
-
-  # -- Actual Budget persistence size
-  size: 10Gi
-
-
 # -- This block is for setting up the resource management for the pod more information can be found here: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
 resources: {}
   # We usually recommend not to specify default resources and to leave this as a conscious
@@ -174,6 +145,33 @@ volumes: []
 # - name: data
 #   persistentVolumeClaim:
 #     claimName: copyparty-volume
+
+# -- This is to setup the persistence for the pod more information can be found here: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+persistence:
+  # -- Enable persistence
+  enabled: false
+
+  # -- Actual Budget persistence annotations
+  annotations: {}
+
+  # -- Actual Budget persistence existing claim
+  existingClaim: ""
+
+  # -- Actual Budget persistence storage class
+  storageClass: ""
+
+  # -- Actual Budget persistence sub path
+  subPath: ""
+
+  # -- Actual Budget persistence volume mode
+  volumeMode: ""
+
+  # -- Actual Budget persistence access mode
+  accessModes:
+    - ReadWriteOnce
+
+  # -- Actual Budget persistence size
+  size: 10Gi
 generalOptions:
   # REPEATABLE: add config file
   # type: PATH
@@ -183,9 +181,6 @@ generalOptions:
   # max num clients
   # type: NUM
   nc:
-  # max num cpu cores, 0=all
-  # type: CORES
-  j:
   # REPEATABLE: add account, USER:PASS; example [ed:wark]
   # type: ACCT
   # type: ARRAY
@@ -236,6 +231,9 @@ generalOptions:
   # do expensive analysis to improve accuracy of returned mimetypes; will make file-downloads, rss, and webdav slower (volflag=rmagic)
   # type: BOOLEAN
   rmagic:
+  # num cpu-cores for uploads/downloads (0=all); keeping the default is almost always best
+  # type: CORES
+  j:
   # show licenses and exit
   # type: BOOLEAN
   license:
@@ -1053,6 +1051,10 @@ grafana_PrometheusMetricsEndpoint:
   # enable openmetrics at /.cpr/metrics for admin accounts
   # type: BOOLEAN
   stats:
+  # comma-separated list of users allowed to access /.cpr/metrics even if they aren't admin
+  # type: U,U
+  # default: [empty string] 
+  statsu:
   # disable disk-space metrics (used/free space)
   # type: BOOLEAN
   noshdd:
@@ -1827,6 +1829,9 @@ uiOptions:
   # number of confirmations to show when deleting files (2/1/0)
   # type: LVL
   qdel:
+  # force download (don't show inline) when files are clicked (volflag:dlni)
+  # type: BOOLEAN
+  dlni:
   # don't show files/folders matching REGEX in file list. WARNING: Purely cosmetic! Does not affect API calls, just the browser. Example: [\\.(js|css)$] (volflag=unlist)
   # type: REGEX
   # default: [empty string] 
@@ -2025,7 +2030,7 @@ debugOptions:
   # default: [empty string] 
   bflog:
   # type: BOOLEAN
-  nocfgcmtwarn: 
+  nocfgcmtwarn:
 
 
 volumes:
@@ -2033,9 +2038,14 @@ volumes:
     httpURL: /the/url/to/share/this/volume/on/
     mountPath: /the/actual/filesystem/path/
     existingClaim: ""
-    storageClass: "longhorn-nvme"
-    annotations: {}
-    size: 3Gi
+    storageClass: ""
+    volumeName: ""
+    resources:
+      requests:
+        storage: 2Gi
+      limits:
+        # @TODO: Sync with vmaxb
+        storage: 3Gi
     # @TODO: Move to config since copyparty can't do RWX anyway (or should not at least)
     accessModes:
       - ReadWriteOnce
@@ -2616,6 +2626,10 @@ volumes:
         # type: REGEX
         # default: [empty string] 
         unlist:
+        # force-download (no-inline) files on click
+        # force download (don't show inline) when files are clicked (volflag:dlni)
+        # type: BOOLEAN
+        dlni:
         # includes TXT in the <head>, or @PATH for file at PATH
         # Example: TXT
         # text to append to the <head> of all HTML pages (except for basic-browser); can be @PATH to send the contents of a file at PATH, and/or begin with %% to render as jinja2 template (volflag=html_head)

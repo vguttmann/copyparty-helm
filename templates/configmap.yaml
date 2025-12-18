@@ -2,2202 +2,528 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: {{ include "copyparty-helm.fullname" . }}-config
-  namespace: {{ .Values.namespace | .Release.namespace }}
 
 data:
   copyparty.cfg: |
     [global]
-    {{- if .Values.generalOptions.c }}
-      {{- range .Values.generalOptions.c }}
-      c: {{ . }}
-    {{- end }}
-    {{- if .Values.generalOptions.nc }}
-      nc: {{ .Values.generalOptions.nc }}
-    {{- end }}
-    {{- if .Values.generalOptions.j }}
-      j: {{ .Values.generalOptions.j }}
-    {{- end }}
-    {{- if .Values.generalOptions.a }}
-      {{- range .Values.generalOptions.a }}
-      a: {{ . }}
-    {{- end }}
-    {{- if .Values.generalOptions.v }}
-      {{- range .Values.generalOptions.v }}
-      v: {{ . }}
-    {{- end }}
-    {{- if .Values.generalOptions.grp }}
-      {{- range .Values.generalOptions.grp }}
-      grp: {{ . }}
-    {{- end }}
-    {{- if .Values.generalOptions.usernames }}
-      usernames
-    {{- end }}
-    {{- if .Values.generalOptions.chdir }}
-      chdir: {{ .Values.generalOptions.chdir }}
-    {{- end }}
-    {{- if .Values.generalOptions.ed }}
-      ed
-    {{- end }}
-    {{- if .Values.generalOptions.urlform }}
-      urlform: {{ .Values.generalOptions.urlform }}
-    {{- end }}
-    {{- if .Values.generalOptions.wintitle }}
-      wintitle: {{ .Values.generalOptions.wintitle }}
-    {{- end }}
-    {{- if .Values.generalOptions.name }}
-      name: {{ .Values.generalOptions.name }}
-    {{- end }}
-    {{- if .Values.generalOptions.nameurl }}
-      nameurl: {{ .Values.generalOptions.nameurl }}
-    {{- end }}
-    {{- if .Values.generalOptions.namehtml }}
-      namehtml: {{ .Values.generalOptions.namehtml }}
-    {{- end }}
-    {{- if .Values.generalOptions.mime }}
-      {{- range .Values.generalOptions.mime }}
-      mime: {{ . }}
-    {{- end }}
-    {{- if .Values.generalOptions.mimes }}
-      mimes
-    {{- end }}
-    {{- if .Values.generalOptions.rmagic }}
-      rmagic
-    {{- end }}
-    {{- if .Values.generalOptions.license }}
-      license
-    {{- end }}
-    {{- if .Values.generalOptions.version }}
-      version
-    {{- end }}
-    {{- if .Values.generalOptions.versionb }}
-      versionb
-    {{- end }}
-    {{- if .Values.qrOptions.qr }}
-      qr
-    {{- end }}
-    {{- if .Values.qrOptions.qrs }}
-      qrs
-    {{- end }}
-    {{- if .Values.qrOptions.qrl }}
-      qrl: {{ .Values.qrOptions.qrl }}
-    {{- end }}
-    {{- if .Values.qrOptions.qri }}
-      qri: {{ .Values.qrOptions.qri }}
-    {{- end }}
-    {{- if .Values.qrOptions.qrfg }}
-      qrfg: {{ .Values.qrOptions.qrfg }}
-    {{- end }}
-    {{- if .Values.qrOptions.qrbg }}
-      qrbg: {{ .Values.qrOptions.qrbg }}
-    {{- end }}
-    {{- if .Values.qrOptions.qrp }}
-      qrp: {{ .Values.qrOptions.qrp }}
-    {{- end }}
-    {{- if .Values.qrOptions.qrz }}
-      qrz: {{ .Values.qrOptions.qrz }}
-    {{- end }}
-    {{- if .Values.qrOptions.qrpin }}
-      qrpin: {{ .Values.qrOptions.qrpin }}
-    {{- end }}
-    {{- if .Values.qrOptions.qrwait }}
-      qrwait: {{ .Values.qrOptions.qrwait }}
-    {{- end }}
-    {{- if .Values.qrOptions.qrevery }}
-      qrevery: {{ .Values.qrOptions.qrevery }}
-    {{- end }}
-    {{- if .Values.qrOptions.qrwinch }}
-      qrwinch: {{ .Values.qrOptions.qrwinch }}
-    {{- end }}
-    {{- if .Values.qrOptions.qrfile }}
-      {{- range .Values.qrOptions.qrfile }}
-      qrfile: {{ . }}
-    {{- end }}
-    {{- if .Values.qrOptions.qrstdout }}
-      qrstdout
-    {{- end }}
-    {{- if .Values.qrOptions.qrstderr }}
-      qrstderr
-    {{- end }}
-    {{- if .Values.filesystemOptions.casechk }}
-      casechk: {{ .Values.filesystemOptions.casechk }}
-    {{- end }}
-    {{- if .Values.filesystemOptions.rmretry }}
-      rmretry: {{ .Values.filesystemOptions.rmretry }}
-    {{- end }}
-    {{- if .Values.filesystemOptions.mvretry }}
-      mvretry: {{ .Values.filesystemOptions.mvretry }}
-    {{- end }}
-    {{- if .Values.filesystemOptions.iobuf }}
-      iobuf: {{ .Values.filesystemOptions.iobuf }}
-    {{- end }}
-    {{- if .Values.filesystemOptions.mtabage }}
-      mtabage: {{ .Values.filesystemOptions.mtabage }}
-    {{- end }}
-    {{- if .Values.shareUrlOptions.shr }}
-      shr: {{ .Values.shareUrlOptions.shr }}
-    {{- end }}
-    {{- if .Values.shareUrlOptions.shrdb }}
-      shrdb: {{ .Values.shareUrlOptions.shrdb }}
-    {{- end }}
-    {{- if .Values.shareUrlOptions.shrwho }}
-      shrwho: {{ .Values.shareUrlOptions.shrwho }}
-    {{- end }}
-    {{- if .Values.shareUrlOptions.shradm }}
-      shradm: {{ .Values.shareUrlOptions.shradm }}
-    {{- end }}
-    {{- if .Values.shareUrlOptions.shrrt }}
-      shrrt: {{ .Values.shareUrlOptions.shrrt }}
-    {{- end }}
-    {{- if .Values.shareUrlOptions.shrv }}
-      shrv
-    {{- end }}
-    {{- if .Values.uploadOptions.dotpart }}
-      dotpart
-    {{- end }}
-    {{- if .Values.uploadOptions.plainip }}
-      plainip
-    {{- end }}
-    {{- if .Values.uploadOptions.putname }}
-      putname: {{ .Values.uploadOptions.putname }}
-    {{- end }}
-    {{- if .Values.uploadOptions.putck }}
-      putck: {{ .Values.uploadOptions.putck }}
-    {{- end }}
-    {{- if .Values.uploadOptions.bupck }}
-      bupck: {{ .Values.uploadOptions.bupck }}
-    {{- end }}
-    {{- if .Values.uploadOptions.unpost }}
-      unpost: {{ .Values.uploadOptions.unpost }}
-    {{- end }}
-    {{- if .Values.uploadOptions.unpwho }}
-      unpwho: {{ .Values.uploadOptions.unpwho }}
-    {{- end }}
-    {{- if .Values.uploadOptions.u2abort }}
-      u2abort: {{ .Values.uploadOptions.u2abort }}
-    {{- end }}
-    {{- if .Values.uploadOptions.blankwt }}
-      blankwt: {{ .Values.uploadOptions.blankwt }}
-    {{- end }}
-    {{- if .Values.uploadOptions.regcap }}
-      regcap: {{ .Values.uploadOptions.regcap }}
-    {{- end }}
-    {{- if .Values.uploadOptions.nofpool }}
-      nofpool
-    {{- end }}
-    {{- if .Values.uploadOptions.usefpool }}
-      usefpool
-    {{- end }}
-    {{- if .Values.uploadOptions.chmodf }}
-      chmodf: {{ .Values.uploadOptions.chmodf }}
-    {{- end }}
-    {{- if .Values.uploadOptions.chmodd }}
-      chmodd: {{ .Values.uploadOptions.chmodd }}
-    {{- end }}
-    {{- if .Values.uploadOptions.uid }}
-      uid: {{ .Values.uploadOptions.uid }}
-    {{- end }}
-    {{- if .Values.uploadOptions.gid }}
-      gid: {{ .Values.uploadOptions.gid }}
-    {{- end }}
-    {{- if .Values.uploadOptions.wram }}
-      wram
-    {{- end }}
-    {{- if .Values.uploadOptions.dedup }}
-      dedup
-    {{- end }}
-    {{- if .Values.uploadOptions.safededup }}
-      safededup: {{ .Values.uploadOptions.safededup }}
-    {{- end }}
-    {{- if .Values.uploadOptions.hardlink }}
-      hardlink
-    {{- end }}
-    {{- if .Values.uploadOptions.hardlinkonly }}
-      hardlinkonly
-    {{- end }}
-    {{- if .Values.uploadOptions.reflink }}
-      reflink
-    {{- end }}
-    {{- if .Values.uploadOptions.nodupe }}
-      nodupe
-    {{- end }}
-    {{- if .Values.uploadOptions.nodupem }}
-      nodupem
-    {{- end }}
-    {{- if .Values.uploadOptions.noclone }}
-      noclone
-    {{- end }}
-    {{- if .Values.uploadOptions.nosnap }}
-      nosnap
-    {{- end }}
-    {{- if .Values.uploadOptions.snapwri }}
-      snapwri: {{ .Values.uploadOptions.snapwri }}
-    {{- end }}
-    {{- if .Values.uploadOptions.snapdrop }}
-      snapdrop: {{ .Values.uploadOptions.snapdrop }}
-    {{- end }}
-    {{- if .Values.uploadOptions.rmpartial }}
-      rmpartial
-    {{- end }}
-    {{- if .Values.uploadOptions.u2ts }}
-      u2ts: {{ .Values.uploadOptions.u2ts }}
-    {{- end }}
-    {{- if .Values.uploadOptions.rotftz }}
-      rotftz: {{ .Values.uploadOptions.rotftz }}
-    {{- end }}
-    {{- if .Values.uploadOptions.rand }}
-      rand
-    {{- end }}
-    {{- if .Values.uploadOptions.nrand }}
-      nrand: {{ .Values.uploadOptions.nrand }}
-    {{- end }}
-    {{- if .Values.uploadOptions.magic }}
-      magic
-    {{- end }}
-    {{- if .Values.uploadOptions.df }}
-      df: {{ .Values.uploadOptions.df }}
-    {{- end }}
-    {{- if .Values.uploadOptions.sparse }}
-      sparse: {{ .Values.uploadOptions.sparse }}
-    {{- end }}
-    {{- if .Values.uploadOptions.turbo }}
-      turbo: {{ .Values.uploadOptions.turbo }}
-    {{- end }}
-    {{- if .Values.uploadOptions.nosubtle }}
-      nosubtle: {{ .Values.uploadOptions.nosubtle }}
-    {{- end }}
-    {{- if .Values.uploadOptions.u2j }}
-      u2j: {{ .Values.uploadOptions.u2j }}
-    {{- end }}
-    {{- if .Values.uploadOptions.u2sz }}
-      u2sz: {{ .Values.uploadOptions.u2sz }}
-    {{- end }}
-    {{- if .Values.uploadOptions.u2ow }}
-      u2ow: {{ .Values.uploadOptions.u2ow }}
-    {{- end }}
-    {{- if .Values.uploadOptions.u2sort }}
-      u2sort: {{ .Values.uploadOptions.u2sort }}
-    {{- end }}
-    {{- if .Values.uploadOptions.writeuplog }}
-      writeuplog
-    {{- end }}
-    {{- if .Values.networkOptions.i }}
-      i: {{ .Values.networkOptions.i }}
-    {{- end }}
-    {{- if .Values.networkOptions.p }}
-      p: {{ .Values.networkOptions.p }}
-    {{- end }}
-    {{- if .Values.networkOptions.ll }}
-      ll
-    {{- end }}
-    {{- if .Values.networkOptions.rproxy }}
-      rproxy: {{ .Values.networkOptions.rproxy }}
-    {{- end }}
-    {{- if .Values.networkOptions.xffhdr }}
-      xffhdr: {{ .Values.networkOptions.xffhdr }}
-    {{- end }}
-    {{- if .Values.networkOptions.xffsrc }}
-      xffsrc: {{ .Values.networkOptions.xffsrc }}
-    {{- end }}
-    {{- if .Values.networkOptions.ipa }}
-      ipa: {{ .Values.networkOptions.ipa }}
-    {{- end }}
-    {{- if .Values.networkOptions.rploc }}
-      rploc: {{ .Values.networkOptions.rploc }}
-    {{- end }}
-    {{- if .Values.networkOptions.httpnotcp }}
-      httpnotcp
-    {{- end }}
-    {{- if .Values.networkOptions.wrheps }}
-      wrheps: {{ .Values.networkOptions.wrheps }}
-    {{- end }}
-    {{- if .Values.networkOptions.wrhaon }}
-      wrhaon: {{ .Values.networkOptions.wrhaon }}
-    {{- end }}
-    {{- if .Values.networkOptions.sthead }}
-      sthead: {{ .Values.networkOptions.sthead }}
-    {{- end }}
-    {{- if .Values.networkOptions.stbody }}
-      stbody: {{ .Values.networkOptions.stbody }}
-    {{- end }}
-    {{- if .Values.networkOptions.srdsz }}
-      srdsz: {{ .Values.networkOptions.srdsz }}
-    {{- end }}
-    {{- if .Values.networkOptions.swrsz }}
-      swrsz: {{ .Values.networkOptions.swrsz }}
-    {{- end }}
-    {{- if .Values.networkOptions.swrslp }}
-      swrslp: {{ .Values.networkOptions.swrslp }}
-    {{- end }}
-    {{- if .Values.networkOptions.rspslp }}
-      rspslp: {{ .Values.networkOptions.rspslp }}
-    {{- end }}
-    {{- if .Values.networkOptions.rspjtr }}
-      rspjtr: {{ .Values.networkOptions.rspjtr }}
-    {{- end }}
-    {{- if .Values.ssl_TlsOptions.httponly }}
-      httponly
-    {{- end }}
-    {{- if .Values.ssl_TlsOptions.httpsonly }}
-      httpsonly
-    {{- end }}
-    {{- if .Values.ssl_TlsOptions.cert }}
-      cert: {{ .Values.ssl_TlsOptions.cert }}
-    {{- end }}
-    {{- if .Values.ssl_TlsOptions.sslver }}
-      sslver: {{ .Values.ssl_TlsOptions.sslver }}
-    {{- end }}
-    {{- if .Values.ssl_TlsOptions.ciphers }}
-      ciphers: {{ .Values.ssl_TlsOptions.ciphers }}
-    {{- end }}
-    {{- if .Values.ssl_TlsOptions.ssldbg }}
-      ssldbg
-    {{- end }}
-    {{- if .Values.ssl_TlsOptions.ssllog }}
-      ssllog: {{ .Values.ssl_TlsOptions.ssllog }}
-    {{- end }}
-    {{- if .Values.tlsCertificateGeneratorOptions.nocrt }}
-      nocrt
-    {{- end }}
-    {{- if .Values.tlsCertificateGeneratorOptions.crtns }}
-      crtns: {{ .Values.tlsCertificateGeneratorOptions.crtns }}
-    {{- end }}
-    {{- if .Values.tlsCertificateGeneratorOptions.crtexact }}
-      crtexact
-    {{- end }}
-    {{- if .Values.tlsCertificateGeneratorOptions.crtnoip }}
-      crtnoip
-    {{- end }}
-    {{- if .Values.tlsCertificateGeneratorOptions.crtnolo }}
-      crtnolo
-    {{- end }}
-    {{- if .Values.tlsCertificateGeneratorOptions.crtnohn }}
-      crtnohn
-    {{- end }}
-    {{- if .Values.tlsCertificateGeneratorOptions.crtdir }}
-      crtdir: {{ .Values.tlsCertificateGeneratorOptions.crtdir }}
-    {{- end }}
-    {{- if .Values.tlsCertificateGeneratorOptions.crtcdays }}
-      crtcdays: {{ .Values.tlsCertificateGeneratorOptions.crtcdays }}
-    {{- end }}
-    {{- if .Values.tlsCertificateGeneratorOptions.crtsdays }}
-      crtsdays: {{ .Values.tlsCertificateGeneratorOptions.crtsdays }}
-    {{- end }}
-    {{- if .Values.tlsCertificateGeneratorOptions.crtcn }}
-      crtcn: {{ .Values.tlsCertificateGeneratorOptions.crtcn }}
-    {{- end }}
-    {{- if .Values.tlsCertificateGeneratorOptions.crtcnc }}
-      crtcnc: {{ .Values.tlsCertificateGeneratorOptions.crtcnc }}
-    {{- end }}
-    {{- if .Values.tlsCertificateGeneratorOptions.crtcns }}
-      crtcns: {{ .Values.tlsCertificateGeneratorOptions.crtcns }}
-    {{- end }}
-    {{- if .Values.tlsCertificateGeneratorOptions.crtback }}
-      crtback: {{ .Values.tlsCertificateGeneratorOptions.crtback }}
-    {{- end }}
-    {{- if .Values.tlsCertificateGeneratorOptions.crtalg }}
-      crtalg: {{ .Values.tlsCertificateGeneratorOptions.crtalg }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.idphusr }}
-      {{- range .Values.idp_IdentityProvider_UserAuthenticationOptions.idphusr }}
-      idphusr: {{ . }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.idphmusr }}
-      {{- range .Values.idp_IdentityProvider_UserAuthenticationOptions.idphmusr }}
-      idphmusr: {{ . }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.idphgrp }}
-      idphgrp: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.idphgrp }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.idphkey }}
-      idphkey: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.idphkey }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.idpgsep }}
-      idpgsep: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.idpgsep }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.idpdb }}
-      idpdb: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.idpdb }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.idpstore }}
-      idpstore: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.idpstore }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.idpadm }}
-      idpadm: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.idpadm }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.idpcookie }}
-      idpcookie: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.idpcookie }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.idplogin }}
-      idplogin: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.idplogin }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.idplogint }}
-      idplogint: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.idplogint }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.idplogout }}
-      idplogout: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.idplogout }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.authord }}
-      authord: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.authord }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.nobauth }}
-      nobauth
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.bauthlast }}
-      bauthlast
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.sesdb }}
-      sesdb: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.sesdb }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.seslen }}
-      seslen: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.seslen }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.noses }}
-      noses
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.grpall }}
-      grpall: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.grpall }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.ipu }}
-      {{- range .Values.idp_IdentityProvider_UserAuthenticationOptions.ipu }}
-      ipu: {{ . }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.ipr }}
-      {{- range .Values.idp_IdentityProvider_UserAuthenticationOptions.ipr }}
-      ipr: {{ . }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.haveidphdrs }}
-      haveidphdrs: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.haveidphdrs }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.haveipuoripr }}
-      haveipuoripr: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.haveipuoripr }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.aoidpbeforepw }}
-      aoidpbeforepw: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.aoidpbeforepw }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.aohbeforehm }}
-      aohbeforehm: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.aohbeforehm }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.aoipuwins }}
-      aoipuwins: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.aoipuwins }}
-    {{- end }}
-    {{- if .Values.idp_IdentityProvider_UserAuthenticationOptions.aohavepw }}
-      aohavepw: {{ .Values.idp_IdentityProvider_UserAuthenticationOptions.aohavepw }}
-    {{- end }}
-    {{- if .Values.userChangeablePasswordsOptions.chpw }}
-      chpw
-    {{- end }}
-    {{- if .Values.userChangeablePasswordsOptions.chpwno }}
-      {{- range .Values.userChangeablePasswordsOptions.chpwno }}
-      chpwno: {{ . }}
-    {{- end }}
-    {{- if .Values.userChangeablePasswordsOptions.chpwdb }}
-      chpwdb: {{ .Values.userChangeablePasswordsOptions.chpwdb }}
-    {{- end }}
-    {{- if .Values.userChangeablePasswordsOptions.chpwlen }}
-      chpwlen: {{ .Values.userChangeablePasswordsOptions.chpwlen }}
-    {{- end }}
-    {{- if .Values.userChangeablePasswordsOptions.chpwv }}
-      chpwv: {{ .Values.userChangeablePasswordsOptions.chpwv }}
-    {{- end }}
-    {{- if .Values.zeroconfOptions.z }}
-      z
-    {{- end }}
-    {{- if .Values.zeroconfOptions.zon }}
-      zon: {{ .Values.zeroconfOptions.zon }}
-    {{- end }}
-    {{- if .Values.zeroconfOptions.zoff }}
-      zoff: {{ .Values.zeroconfOptions.zoff }}
-    {{- end }}
-    {{- if .Values.zeroconfOptions.zchk }}
-      zchk: {{ .Values.zeroconfOptions.zchk }}
-    {{- end }}
-    {{- if .Values.zeroconfOptions.zv }}
-      zv
-    {{- end }}
-    {{- if .Values.zeroconfOptions.mchop }}
-      mchop: {{ .Values.zeroconfOptions.mchop }}
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zm }}
-      zm
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmon }}
-      zmon: {{ .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmon }}
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmoff }}
-      zmoff: {{ .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmoff }}
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zm4 }}
-      zm4
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zm6 }}
-      zm6
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmv }}
-      zmv
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmvv }}
-      zmvv
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmhttp }}
-      zmhttp: {{ .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmhttp }}
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmhttps }}
-      zmhttps: {{ .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmhttps }}
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmnope }}
-      zmnope
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmnwa1 }}
-      zmnwa1
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zms }}
-      zms: {{ .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zms }}
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmld }}
-      zmld: {{ .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmld }}
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmlh }}
-      zmlh: {{ .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmlh }}
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmlf }}
-      zmlf: {{ .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmlf }}
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmls }}
-      zmls: {{ .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmls }}
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmfqdn }}
-      zmfqdn: {{ .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmfqdn }}
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmmnic }}
-      zmmnic
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmmsub }}
-      zmmsub
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmnoneg }}
-      zmnoneg
-    {{- end }}
-    {{- if .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmspam }}
-      zmspam: {{ .Values.zeroconfMdnsOptions_AlsoSeeHelpZm.zmspam }}
-    {{- end }}
-    {{- if .Values.zeroconfSsdpOptions.zs }}
-      zs
-    {{- end }}
-    {{- if .Values.zeroconfSsdpOptions.zson }}
-      zson: {{ .Values.zeroconfSsdpOptions.zson }}
-    {{- end }}
-    {{- if .Values.zeroconfSsdpOptions.zsoff }}
-      zsoff: {{ .Values.zeroconfSsdpOptions.zsoff }}
-    {{- end }}
-    {{- if .Values.zeroconfSsdpOptions.zsv }}
-      zsv
-    {{- end }}
-    {{- if .Values.zeroconfSsdpOptions.zsl }}
-      zsl: {{ .Values.zeroconfSsdpOptions.zsl }}
-    {{- end }}
-    {{- if .Values.zeroconfSsdpOptions.zsid }}
-      zsid: {{ .Values.zeroconfSsdpOptions.zsid }}
-    {{- end }}
-    {{- if .Values.ftpOptions_TcpOnly_.ftp }}
-      ftp: {{ .Values.ftpOptions_TcpOnly_.ftp }}
-    {{- end }}
-    {{- if .Values.ftpOptions_TcpOnly_.ftps }}
-      ftps: {{ .Values.ftpOptions_TcpOnly_.ftps }}
-    {{- end }}
-    {{- if .Values.ftpOptions_TcpOnly_.ftpv }}
-      ftpv
-    {{- end }}
-    {{- if .Values.ftpOptions_TcpOnly_.ftp4 }}
-      ftp4
-    {{- end }}
-    {{- if .Values.ftpOptions_TcpOnly_.ftpipa }}
-      ftpipa: {{ .Values.ftpOptions_TcpOnly_.ftpipa }}
-    {{- end }}
-    {{- if .Values.ftpOptions_TcpOnly_.ftpnoow }}
-      ftpnoow
-    {{- end }}
-    {{- if .Values.ftpOptions_TcpOnly_.ftpwt }}
-      ftpwt: {{ .Values.ftpOptions_TcpOnly_.ftpwt }}
-    {{- end }}
-    {{- if .Values.ftpOptions_TcpOnly_.ftpnat }}
-      ftpnat: {{ .Values.ftpOptions_TcpOnly_.ftpnat }}
-    {{- end }}
-    {{- if .Values.ftpOptions_TcpOnly_.ftppr }}
-      ftppr: {{ .Values.ftpOptions_TcpOnly_.ftppr }}
-    {{- end }}
-    {{- if .Values.webdavOptions.daw }}
-      daw
-    {{- end }}
-    {{- if .Values.webdavOptions.davinf }}
-      davinf
-    {{- end }}
-    {{- if .Values.webdavOptions.davmac }}
-      davmac
-    {{- end }}
-    {{- if .Values.webdavOptions.davrt }}
-      davrt
-    {{- end }}
-    {{- if .Values.webdavOptions.davauth }}
-      davauth
-    {{- end }}
-    {{- if .Values.webdavOptions.davua1 }}
-      davua1: {{ .Values.webdavOptions.davua1 }}
-    {{- end }}
-    {{- if .Values.tftpOptions_UdpOnly_.tftp }}
-      tftp: {{ .Values.tftpOptions_UdpOnly_.tftp }}
-    {{- end }}
-    {{- if .Values.tftpOptions_UdpOnly_.tftp4 }}
-      tftp4
-    {{- end }}
-    {{- if .Values.tftpOptions_UdpOnly_.tftpv }}
-      tftpv
-    {{- end }}
-    {{- if .Values.tftpOptions_UdpOnly_.tftpvv }}
-      tftpvv
-    {{- end }}
-    {{- if .Values.tftpOptions_UdpOnly_.tftpnofast }}
-      tftpnofast
-    {{- end }}
-    {{- if .Values.tftpOptions_UdpOnly_.tftplsf }}
-      tftplsf: {{ .Values.tftpOptions_UdpOnly_.tftplsf }}
-    {{- end }}
-    {{- if .Values.tftpOptions_UdpOnly_.tftpnols }}
-      tftpnols
-    {{- end }}
-    {{- if .Values.tftpOptions_UdpOnly_.tftpipa }}
-      tftpipa: {{ .Values.tftpOptions_UdpOnly_.tftpipa }}
-    {{- end }}
-    {{- if .Values.tftpOptions_UdpOnly_.tftppr }}
-      tftppr: {{ .Values.tftpOptions_UdpOnly_.tftppr }}
-    {{- end }}
-    {{- if .Values.smb_CifsOptions.smb }}
-      smb
-    {{- end }}
-    {{- if .Values.smb_CifsOptions.smbw }}
-      smbw
-    {{- end }}
-    {{- if .Values.smb_CifsOptions.smb1 }}
-      smb1
-    {{- end }}
-    {{- if .Values.smb_CifsOptions.smbport }}
-      smbport: {{ .Values.smb_CifsOptions.smbport }}
-    {{- end }}
-    {{- if .Values.smb_CifsOptions.smbnwa1 }}
-      smbnwa1
-    {{- end }}
-    {{- if .Values.smb_CifsOptions.smbnwa2 }}
-      smbnwa2
-    {{- end }}
-    {{- if .Values.smb_CifsOptions.smba }}
-      smba
-    {{- end }}
-    {{- if .Values.smb_CifsOptions.smbv }}
-      smbv
-    {{- end }}
-    {{- if .Values.smb_CifsOptions.smbvv }}
-      smbvv
-    {{- end }}
-    {{- if .Values.smb_CifsOptions.smbvvv }}
-      smbvvv
-    {{- end }}
-    {{- if .Values.opdsOptions.opds }}
-      opds
-    {{- end }}
-    {{- if .Values.opdsOptions.opdsexts }}
-      opdsexts: {{ .Values.opdsOptions.opdsexts }}
-    {{- end }}
-    {{- if .Values.handlers_SeeHelpHandlers_.on404 }}
-      {{- range .Values.handlers_SeeHelpHandlers_.on404 }}
-      on404: {{ . }}
-    {{- end }}
-    {{- if .Values.handlers_SeeHelpHandlers_.on403 }}
-      {{- range .Values.handlers_SeeHelpHandlers_.on403 }}
-      on403: {{ . }}
-    {{- end }}
-    {{- if .Values.handlers_SeeHelpHandlers_.hothandlers }}
-      hothandlers
-    {{- end }}
-    {{- if .Values.eventHooks_SeeHelpHooks_.xbu }}
-      {{- range .Values.eventHooks_SeeHelpHooks_.xbu }}
-      xbu: {{ . }}
-    {{- end }}
-    {{- if .Values.eventHooks_SeeHelpHooks_.xau }}
-      {{- range .Values.eventHooks_SeeHelpHooks_.xau }}
-      xau: {{ . }}
-    {{- end }}
-    {{- if .Values.eventHooks_SeeHelpHooks_.xiu }}
-      {{- range .Values.eventHooks_SeeHelpHooks_.xiu }}
-      xiu: {{ . }}
-    {{- end }}
-    {{- if .Values.eventHooks_SeeHelpHooks_.xbc }}
-      {{- range .Values.eventHooks_SeeHelpHooks_.xbc }}
-      xbc: {{ . }}
-    {{- end }}
-    {{- if .Values.eventHooks_SeeHelpHooks_.xac }}
-      {{- range .Values.eventHooks_SeeHelpHooks_.xac }}
-      xac: {{ . }}
-    {{- end }}
-    {{- if .Values.eventHooks_SeeHelpHooks_.xbr }}
-      {{- range .Values.eventHooks_SeeHelpHooks_.xbr }}
-      xbr: {{ . }}
-    {{- end }}
-    {{- if .Values.eventHooks_SeeHelpHooks_.xar }}
-      {{- range .Values.eventHooks_SeeHelpHooks_.xar }}
-      xar: {{ . }}
-    {{- end }}
-    {{- if .Values.eventHooks_SeeHelpHooks_.xbd }}
-      {{- range .Values.eventHooks_SeeHelpHooks_.xbd }}
-      xbd: {{ . }}
-    {{- end }}
-    {{- if .Values.eventHooks_SeeHelpHooks_.xad }}
-      {{- range .Values.eventHooks_SeeHelpHooks_.xad }}
-      xad: {{ . }}
-    {{- end }}
-    {{- if .Values.eventHooks_SeeHelpHooks_.xm }}
-      {{- range .Values.eventHooks_SeeHelpHooks_.xm }}
-      xm: {{ . }}
-    {{- end }}
-    {{- if .Values.eventHooks_SeeHelpHooks_.xban }}
-      {{- range .Values.eventHooks_SeeHelpHooks_.xban }}
-      xban: {{ . }}
-    {{- end }}
-    {{- if .Values.eventHooks_SeeHelpHooks_.hookv }}
-      hookv
-    {{- end }}
-    {{- if .Values.grafana_PrometheusMetricsEndpoint.stats }}
-      stats
-    {{- end }}
-    {{- if .Values.grafana_PrometheusMetricsEndpoint.noshdd }}
-      noshdd
-    {{- end }}
-    {{- if .Values.grafana_PrometheusMetricsEndpoint.nosvol }}
-      nosvol
-    {{- end }}
-    {{- if .Values.grafana_PrometheusMetricsEndpoint.nosvst }}
-      nosvst
-    {{- end }}
-    {{- if .Values.grafana_PrometheusMetricsEndpoint.nosdup }}
-      nosdup
-    {{- end }}
-    {{- if .Values.grafana_PrometheusMetricsEndpoint.nosunf }}
-      nosunf
-    {{- end }}
-    {{- if .Values.yoloOptions.allowcsrf }}
-      allowcsrf
-    {{- end }}
-    {{- if .Values.yoloOptions.cookielax }}
-      cookielax
-    {{- end }}
-    {{- if .Values.yoloOptions.nofnugg }}
-      nofnugg
-    {{- end }}
-    {{- if .Values.yoloOptions.getmod }}
-      getmod
-    {{- end }}
-    {{- if .Values.yoloOptions.woupreadme }}
-      woupreadme
-    {{- end }}
-    {{- if .Values.yoloOptions.unsafestate }}
-      unsafestate
-    {{- end }}
-    {{- if .Values.optOuts.nw }}
-      nw
-    {{- end }}
-    {{- if .Values.optOuts.keepqem }}
-      keepqem
-    {{- end }}
-    {{- if .Values.optOuts.nodav }}
-      nodav
-    {{- end }}
-    {{- if .Values.optOuts.nodel }}
-      nodel
-    {{- end }}
-    {{- if .Values.optOuts.nomv }}
-      nomv
-    {{- end }}
-    {{- if .Values.optOuts.nocp }}
-      nocp
-    {{- end }}
-    {{- if .Values.optOuts.nofsabrt }}
-      nofsabrt
-    {{- end }}
-    {{- if .Values.optOuts.nth }}
-      nth
-    {{- end }}
-    {{- if .Values.optOuts.nih }}
-      nih
-    {{- end }}
-    {{- if .Values.optOuts.nid }}
-      nid
-    {{- end }}
-    {{- if .Values.optOuts.nb }}
-      nb
-    {{- end }}
-    {{- if .Values.optOuts.zipmaxn }}
-      zipmaxn: {{ .Values.optOuts.zipmaxn }}
-    {{- end }}
-    {{- if .Values.optOuts.zipmaxs }}
-      zipmaxs: {{ .Values.optOuts.zipmaxs }}
-    {{- end }}
-    {{- if .Values.optOuts.zipmaxt }}
-      zipmaxt: {{ .Values.optOuts.zipmaxt }}
-    {{- end }}
-    {{- if .Values.optOuts.zipmaxu }}
-      zipmaxu
-    {{- end }}
-    {{- if .Values.optOuts.zipwho }}
-      zipwho: {{ .Values.optOuts.zipwho }}
-    {{- end }}
-    {{- if .Values.optOuts.uanozip }}
-      uanozip: {{ .Values.optOuts.uanozip }}
-    {{- end }}
-    {{- if .Values.optOuts.nozip }}
-      nozip
-    {{- end }}
-    {{- if .Values.optOuts.notarcmp }}
-      notarcmp
-    {{- end }}
-    {{- if .Values.optOuts.nolifetime }}
-      nolifetime
-    {{- end }}
-    {{- if .Values.optOuts.nopipe }}
-      nopipe
-    {{- end }}
-    {{- if .Values.optOuts.notail }}
-      notail
-    {{- end }}
-    {{- if .Values.optOuts.nodbip }}
-      nodbip
-    {{- end }}
-    {{- if .Values.optOuts.nozls }}
-      nozls
-    {{- end }}
-    {{- if .Values.safetyOptions.s }}
-      s: {{ .Values.safetyOptions.s }}
-    {{- end }}
-    {{- if .Values.safetyOptions.ss }}
-      ss
-    {{- end }}
-    {{- if .Values.safetyOptions.sss }}
-      sss
-    {{- end }}
-    {{- if .Values.safetyOptions.ls }}
-      ls: {{ .Values.safetyOptions.ls }}
-    {{- end }}
-    {{- if .Values.safetyOptions.xvol }}
-      xvol
-    {{- end }}
-    {{- if .Values.safetyOptions.xdev }}
-      xdev
-    {{- end }}
-    {{- if .Values.safetyOptions.nodotmv }}
-      nodotmv
-    {{- end }}
-    {{- if .Values.safetyOptions.nodotren }}
-      nodotren
-    {{- end }}
-    {{- if .Values.safetyOptions.nologues }}
-      nologues
-    {{- end }}
-    {{- if .Values.safetyOptions.noreadme }}
-      noreadme
-    {{- end }}
-    {{- if .Values.safetyOptions.vague403 }}
-      vague403
-    {{- end }}
-    {{- if .Values.safetyOptions.forcejs }}
-      forcejs
-    {{- end }}
-    {{- if .Values.safetyOptions.norobots }}
-      norobots
-    {{- end }}
-    {{- if .Values.safetyOptions.logout }}
-      logout: {{ .Values.safetyOptions.logout }}
-    {{- end }}
-    {{- if .Values.safetyOptions.dontban }}
-      dontban: {{ .Values.safetyOptions.dontban }}
-    {{- end }}
-    {{- if .Values.safetyOptions.banpw }}
-      banpw: {{ .Values.safetyOptions.banpw }}
-    {{- end }}
-    {{- if .Values.safetyOptions.banpwc }}
-      banpwc: {{ .Values.safetyOptions.banpwc }}
-    {{- end }}
-    {{- if .Values.safetyOptions.ban404 }}
-      ban404: {{ .Values.safetyOptions.ban404 }}
-    {{- end }}
-    {{- if .Values.safetyOptions.ban403 }}
-      ban403: {{ .Values.safetyOptions.ban403 }}
-    {{- end }}
-    {{- if .Values.safetyOptions.ban422 }}
-      ban422: {{ .Values.safetyOptions.ban422 }}
-    {{- end }}
-    {{- if .Values.safetyOptions.banurl }}
-      banurl: {{ .Values.safetyOptions.banurl }}
-    {{- end }}
-    {{- if .Values.safetyOptions.susurls }}
-      susurls: {{ .Values.safetyOptions.susurls }}
-    {{- end }}
-    {{- if .Values.safetyOptions.nonsusurls }}
-      nonsusurls: {{ .Values.safetyOptions.nonsusurls }}
-    {{- end }}
-    {{- if .Values.safetyOptions.earlyban }}
-      earlyban
-    {{- end }}
-    {{- if .Values.safetyOptions.cookienmax }}
-      cookienmax: {{ .Values.safetyOptions.cookienmax }}
-    {{- end }}
-    {{- if .Values.safetyOptions.cookiecmax }}
-      cookiecmax: {{ .Values.safetyOptions.cookiecmax }}
-    {{- end }}
-    {{- if .Values.safetyOptions.aclose }}
-      aclose: {{ .Values.safetyOptions.aclose }}
-    {{- end }}
-    {{- if .Values.safetyOptions.loris }}
-      loris: {{ .Values.safetyOptions.loris }}
-    {{- end }}
-    {{- if .Values.safetyOptions.acao }}
-      acao: {{ .Values.safetyOptions.acao }}
-    {{- end }}
-    {{- if .Values.safetyOptions.acam }}
-      acam: {{ .Values.safetyOptions.acam }}
-    {{- end }}
-    {{- if .Values.saltingOptions.ahalg }}
-      ahalg: {{ .Values.saltingOptions.ahalg }}
-    {{- end }}
-    {{- if .Values.saltingOptions.ahsalt }}
-      ahsalt: {{ .Values.saltingOptions.ahsalt }}
-    {{- end }}
-    {{- if .Values.saltingOptions.ahgen }}
-      ahgen: {{ .Values.saltingOptions.ahgen }}
-    {{- end }}
-    {{- if .Values.saltingOptions.ahcli }}
-      ahcli
-    {{- end }}
-    {{- if .Values.saltingOptions.fksalt }}
-      fksalt: {{ .Values.saltingOptions.fksalt }}
-    {{- end }}
-    {{- if .Values.saltingOptions.dksalt }}
-      dksalt: {{ .Values.saltingOptions.dksalt }}
-    {{- end }}
-    {{- if .Values.saltingOptions.warksalt }}
-      warksalt: {{ .Values.saltingOptions.warksalt }}
-    {{- end }}
-    {{- if .Values.saltingOptions.showahsalt }}
-      showahsalt
-    {{- end }}
-    {{- if .Values.saltingOptions.showfksalt }}
-      showfksalt
-    {{- end }}
-    {{- if .Values.saltingOptions.showdksalt }}
-      showdksalt
-    {{- end }}
-    {{- if .Values.shutdownOptions.ignebind }}
-      ignebind
-    {{- end }}
-    {{- if .Values.shutdownOptions.ignebindall }}
-      ignebindall
-    {{- end }}
-    {{- if .Values.shutdownOptions.exit }}
-      exit: {{ .Values.shutdownOptions.exit }}
-    {{- end }}
-    {{- if .Values.loggingOptions.q }}
-      q
-    {{- end }}
-    {{- if .Values.loggingOptions.lo }}
-      lo: {{ .Values.loggingOptions.lo }}
-    {{- end }}
-    {{- if .Values.loggingOptions.noansi }}
-      noansi
-    {{- end }}
-    {{- if .Values.loggingOptions.ansi }}
-      ansi
-    {{- end }}
-    {{- if .Values.loggingOptions.nologflush }}
-      nologflush
-    {{- end }}
-    {{- if .Values.loggingOptions.novoldump }}
-      novoldump
-    {{- end }}
-    {{- if .Values.loggingOptions.logutc }}
-      logutc
-    {{- end }}
-    {{- if .Values.loggingOptions.logtdec }}
-      logtdec: {{ .Values.loggingOptions.logtdec }}
-    {{- end }}
-    {{- if .Values.loggingOptions.logbadpwd }}
-      logbadpwd: {{ .Values.loggingOptions.logbadpwd }}
-    {{- end }}
-    {{- if .Values.loggingOptions.logbadxml }}
-      logbadxml
-    {{- end }}
-    {{- if .Values.loggingOptions.logconn }}
-      logconn
-    {{- end }}
-    {{- if .Values.loggingOptions.loghtp }}
-      loghtp
-    {{- end }}
-    {{- if .Values.loggingOptions.ihead }}
-      ihead: {{ .Values.loggingOptions.ihead }}
-    {{- end }}
-    {{- if .Values.loggingOptions.ohead }}
-      ohead: {{ .Values.loggingOptions.ohead }}
-    {{- end }}
-    {{- if .Values.loggingOptions.lfurl }}
-      lfurl: {{ .Values.loggingOptions.lfurl }}
-    {{- end }}
-    {{- if .Values.loggingOptions.scanstr }}
-      scanstr: {{ .Values.loggingOptions.scanstr }}
-    {{- end }}
-    {{- if .Values.loggingOptions.scanprr }}
-      scanprr: {{ .Values.loggingOptions.scanprr }}
-    {{- end }}
-    {{- if .Values.loggingOptions.scanprs }}
-      scanprs: {{ .Values.loggingOptions.scanprs }}
-    {{- end }}
-    {{- if .Values.adminPanelOptions.noreload }}
-      noreload
-    {{- end }}
-    {{- if .Values.adminPanelOptions.norescan }}
-      norescan
-    {{- end }}
-    {{- if .Values.adminPanelOptions.nostack }}
-      nostack
-    {{- end }}
-    {{- if .Values.adminPanelOptions.noupspage }}
-      noupspage
-    {{- end }}
-    {{- if .Values.adminPanelOptions.nouplist }}
-      nouplist
-    {{- end }}
-    {{- if .Values.adminPanelOptions.dllist }}
-      dllist: {{ .Values.adminPanelOptions.dllist }}
-    {{- end }}
-    {{- if .Values.adminPanelOptions.upswho }}
-      upswho: {{ .Values.adminPanelOptions.upswho }}
-    {{- end }}
-    {{- if .Values.adminPanelOptions.upswhen }}
-      upswhen
-    {{- end }}
-    {{- if .Values.adminPanelOptions.stackwho }}
-      stackwho: {{ .Values.adminPanelOptions.stackwho }}
-    {{- end }}
-    {{- if .Values.adminPanelOptions.stackv }}
-      stackv
-    {{- end }}
-    {{- if .Values.thumbnailOptions.nothumb }}
-      nothumb
-    {{- end }}
-    {{- if .Values.thumbnailOptions.novthumb }}
-      novthumb
-    {{- end }}
-    {{- if .Values.thumbnailOptions.noathumb }}
-      noathumb
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thsize }}
-      thsize: {{ .Values.thumbnailOptions.thsize }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thmt }}
-      thmt: {{ .Values.thumbnailOptions.thmt }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thconvt }}
-      thconvt: {{ .Values.thumbnailOptions.thconvt }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.acconvt }}
-      acconvt: {{ .Values.thumbnailOptions.acconvt }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thrammax }}
-      thrammax: {{ .Values.thumbnailOptions.thrammax }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thcrop }}
-      thcrop: {{ .Values.thumbnailOptions.thcrop }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thx3 }}
-      thx3: {{ .Values.thumbnailOptions.thx3 }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thdec }}
-      thdec: {{ .Values.thumbnailOptions.thdec }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thnojpg }}
-      thnojpg
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thnowebp }}
-      thnowebp
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thffjpg }}
-      thffjpg
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thffswr }}
-      thffswr
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thpoke }}
-      thpoke: {{ .Values.thumbnailOptions.thpoke }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thclean }}
-      thclean: {{ .Values.thumbnailOptions.thclean }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thmaxage }}
-      thmaxage: {{ .Values.thumbnailOptions.thmaxage }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thcovers }}
-      thcovers: {{ .Values.thumbnailOptions.thcovers }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thspecp }}
-      thspecp: {{ .Values.thumbnailOptions.thspecp }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thrpil }}
-      thrpil: {{ .Values.thumbnailOptions.thrpil }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thrvips }}
-      thrvips: {{ .Values.thumbnailOptions.thrvips }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thrraw }}
-      thrraw: {{ .Values.thumbnailOptions.thrraw }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thrffi }}
-      thrffi: {{ .Values.thumbnailOptions.thrffi }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thrffv }}
-      thrffv: {{ .Values.thumbnailOptions.thrffv }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thrffa }}
-      thrffa: {{ .Values.thumbnailOptions.thrffa }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.thspeccnv }}
-      thspeccnv: {{ .Values.thumbnailOptions.thspeccnv }}
-    {{- end }}
-    {{- if .Values.thumbnailOptions.auunpk }}
-      auunpk: {{ .Values.thumbnailOptions.auunpk }}
-    {{- end }}
-    {{- if .Values.transcodingOptions.qopus }}
-      qopus: {{ .Values.transcodingOptions.qopus }}
-    {{- end }}
-    {{- if .Values.transcodingOptions.qmp3 }}
-      qmp3: {{ .Values.transcodingOptions.qmp3 }}
-    {{- end }}
-    {{- if .Values.transcodingOptions.allowwav }}
-      allowwav
-    {{- end }}
-    {{- if .Values.transcodingOptions.allowflac }}
-      allowflac
-    {{- end }}
-    {{- if .Values.transcodingOptions.nocaf }}
-      nocaf
-    {{- end }}
-    {{- if .Values.transcodingOptions.noowa }}
-      noowa
-    {{- end }}
-    {{- if .Values.transcodingOptions.noacode }}
-      noacode
-    {{- end }}
-    {{- if .Values.transcodingOptions.nobacode }}
-      nobacode
-    {{- end }}
-    {{- if .Values.transcodingOptions.acmaxage }}
-      acmaxage: {{ .Values.transcodingOptions.acmaxage }}
-    {{- end }}
-    {{- if .Values.tailingOptions_RealtimeStreamingOfAGrowingFile_.tailwho }}
-      tailwho: {{ .Values.tailingOptions_RealtimeStreamingOfAGrowingFile_.tailwho }}
-    {{- end }}
-    {{- if .Values.tailingOptions_RealtimeStreamingOfAGrowingFile_.tailcmax }}
-      tailcmax: {{ .Values.tailingOptions_RealtimeStreamingOfAGrowingFile_.tailcmax }}
-    {{- end }}
-    {{- if .Values.tailingOptions_RealtimeStreamingOfAGrowingFile_.tailtmax }}
-      tailtmax: {{ .Values.tailingOptions_RealtimeStreamingOfAGrowingFile_.tailtmax }}
-    {{- end }}
-    {{- if .Values.tailingOptions_RealtimeStreamingOfAGrowingFile_.tailrate }}
-      tailrate: {{ .Values.tailingOptions_RealtimeStreamingOfAGrowingFile_.tailrate }}
-    {{- end }}
-    {{- if .Values.tailingOptions_RealtimeStreamingOfAGrowingFile_.tailka }}
-      tailka: {{ .Values.tailingOptions_RealtimeStreamingOfAGrowingFile_.tailka }}
-    {{- end }}
-    {{- if .Values.tailingOptions_RealtimeStreamingOfAGrowingFile_.tailfd }}
-      tailfd: {{ .Values.tailingOptions_RealtimeStreamingOfAGrowingFile_.tailfd }}
-    {{- end }}
-    {{- if .Values.rssOptions.rss }}
-      rss
-    {{- end }}
-    {{- if .Values.rssOptions.rssnf }}
-      rssnf: {{ .Values.rssOptions.rssnf }}
-    {{- end }}
-    {{- if .Values.rssOptions.rssfext }}
-      rssfext: {{ .Values.rssOptions.rssfext }}
-    {{- end }}
-    {{- if .Values.rssOptions.rsssort }}
-      rsssort: {{ .Values.rssOptions.rsssort }}
-    {{- end }}
-    {{- if .Values.generalDbOptions.e2d }}
-      e2d
-    {{- end }}
-    {{- if .Values.generalDbOptions.e2ds }}
-      e2ds
-    {{- end }}
-    {{- if .Values.generalDbOptions.e2dsa }}
-      e2dsa
-    {{- end }}
-    {{- if .Values.generalDbOptions.e2v }}
-      e2v
-    {{- end }}
-    {{- if .Values.generalDbOptions.e2vu }}
-      e2vu
-    {{- end }}
-    {{- if .Values.generalDbOptions.e2vp }}
-      e2vp
-    {{- end }}
-    {{- if .Values.generalDbOptions.hist }}
-      hist: {{ .Values.generalDbOptions.hist }}
-    {{- end }}
-    {{- if .Values.generalDbOptions.dbpath }}
-      dbpath: {{ .Values.generalDbOptions.dbpath }}
-    {{- end }}
-    {{- if .Values.generalDbOptions.nohash }}
-      nohash: {{ .Values.generalDbOptions.nohash }}
-    {{- end }}
-    {{- if .Values.generalDbOptions.noidx }}
-      noidx: {{ .Values.generalDbOptions.noidx }}
-    {{- end }}
-    {{- if .Values.generalDbOptions.nodirsz }}
-      nodirsz
-    {{- end }}
-    {{- if .Values.generalDbOptions.redirsz }}
-      redirsz
-    {{- end }}
-    {{- if .Values.generalDbOptions.nodhash }}
-      nodhash
-    {{- end }}
-    {{- if .Values.generalDbOptions.redhash }}
-      redhash
-    {{- end }}
-    {{- if .Values.generalDbOptions.noforget }}
-      noforget
-    {{- end }}
-    {{- if .Values.generalDbOptions.forgetip }}
-      forgetip: {{ .Values.generalDbOptions.forgetip }}
-    {{- end }}
-    {{- if .Values.generalDbOptions.dbd }}
-      dbd: {{ .Values.generalDbOptions.dbd }}
-    {{- end }}
-    {{- if .Values.generalDbOptions.xlink }}
-      xlink
-    {{- end }}
-    {{- if .Values.generalDbOptions.hashmt }}
-      hashmt: {{ .Values.generalDbOptions.hashmt }}
-    {{- end }}
-    {{- if .Values.generalDbOptions.remaxage }}
-      remaxage: {{ .Values.generalDbOptions.remaxage }}
-    {{- end }}
-    {{- if .Values.generalDbOptions.dbact }}
-      dbact: {{ .Values.generalDbOptions.dbact }}
-    {{- end }}
-    {{- if .Values.generalDbOptions.srchicase }}
-      srchicase
-    {{- end }}
-    {{- if .Values.generalDbOptions.srchtime }}
-      srchtime: {{ .Values.generalDbOptions.srchtime }}
-    {{- end }}
-    {{- if .Values.generalDbOptions.srchhits }}
-      srchhits: {{ .Values.generalDbOptions.srchhits }}
-    {{- end }}
-    {{- if .Values.generalDbOptions.srchexcl }}
-      srchexcl: {{ .Values.generalDbOptions.srchexcl }}
-    {{- end }}
-    {{- if .Values.generalDbOptions.dotsrch }}
-      dotsrch
-    {{- end }}
-    {{- if .Values.metadataDbOptions.e2t }}
-      e2t
-    {{- end }}
-    {{- if .Values.metadataDbOptions.e2ts }}
-      e2ts
-    {{- end }}
-    {{- if .Values.metadataDbOptions.e2tsr }}
-      e2tsr
-    {{- end }}
-    {{- if .Values.metadataDbOptions.nomutagen }}
-      nomutagen
-    {{- end }}
-    {{- if .Values.metadataDbOptions.nomtagff }}
-      nomtagff
-    {{- end }}
-    {{- if .Values.metadataDbOptions.mtagto }}
-      mtagto: {{ .Values.metadataDbOptions.mtagto }}
-    {{- end }}
-    {{- if .Values.metadataDbOptions.mtagmt }}
-      mtagmt: {{ .Values.metadataDbOptions.mtagmt }}
-    {{- end }}
-    {{- if .Values.metadataDbOptions.mtagv }}
-      mtagv
-    {{- end }}
-    {{- if .Values.metadataDbOptions.mtagvv }}
-      mtagvv
-    {{- end }}
-    {{- if .Values.metadataDbOptions.mtm }}
-      {{- range .Values.metadataDbOptions.mtm }}
-      mtm: {{ . }}
-    {{- end }}
-    {{- if .Values.metadataDbOptions.mte }}
-      mte: {{ .Values.metadataDbOptions.mte }}
-    {{- end }}
-    {{- if .Values.metadataDbOptions.mth }}
-      mth: {{ .Values.metadataDbOptions.mth }}
-    {{- end }}
-    {{- if .Values.metadataDbOptions.mtp }}
-      {{- range .Values.metadataDbOptions.mtp }}
-      mtp: {{ . }}
-    {{- end }}
-    {{- if .Values.textfileOptions.mdnobr }}
-      mdnobr
-    {{- end }}
-    {{- if .Values.textfileOptions.mdhist }}
-      mdhist: {{ .Values.textfileOptions.mdhist }}
-    {{- end }}
-    {{- if .Values.textfileOptions.txteol }}
-      txteol: {{ .Values.textfileOptions.txteol }}
-    {{- end }}
-    {{- if .Values.textfileOptions.mcr }}
-      mcr: {{ .Values.textfileOptions.mcr }}
-    {{- end }}
-    {{- if .Values.textfileOptions.emp }}
-      emp
-    {{- end }}
-    {{- if .Values.textfileOptions.exp }}
-      exp
-    {{- end }}
-    {{- if .Values.textfileOptions.expmd }}
-      expmd: {{ .Values.textfileOptions.expmd }}
-    {{- end }}
-    {{- if .Values.textfileOptions.explg }}
-      explg: {{ .Values.textfileOptions.explg }}
-    {{- end }}
-    {{- if .Values.textfileOptions.uanodoc }}
-      uanodoc: {{ .Values.textfileOptions.uanodoc }}
-    {{- end }}
-    {{- if .Values.og_OpenGraph_DiscordEmbedOptions.og }}
-      og
-    {{- end }}
-    {{- if .Values.og_OpenGraph_DiscordEmbedOptions.ogua }}
-      ogua: {{ .Values.og_OpenGraph_DiscordEmbedOptions.ogua }}
-    {{- end }}
-    {{- if .Values.og_OpenGraph_DiscordEmbedOptions.ogtpl }}
-      ogtpl: {{ .Values.og_OpenGraph_DiscordEmbedOptions.ogtpl }}
-    {{- end }}
-    {{- if .Values.og_OpenGraph_DiscordEmbedOptions.ognohead }}
-      ognohead
-    {{- end }}
-    {{- if .Values.og_OpenGraph_DiscordEmbedOptions.ogth }}
-      ogth: {{ .Values.og_OpenGraph_DiscordEmbedOptions.ogth }}
-    {{- end }}
-    {{- if .Values.og_OpenGraph_DiscordEmbedOptions.ogtitle }}
-      ogtitle: {{ .Values.og_OpenGraph_DiscordEmbedOptions.ogtitle }}
-    {{- end }}
-    {{- if .Values.og_OpenGraph_DiscordEmbedOptions.ogtitlea }}
-      ogtitlea: {{ .Values.og_OpenGraph_DiscordEmbedOptions.ogtitlea }}
-    {{- end }}
-    {{- if .Values.og_OpenGraph_DiscordEmbedOptions.ogtitlev }}
-      ogtitlev: {{ .Values.og_OpenGraph_DiscordEmbedOptions.ogtitlev }}
-    {{- end }}
-    {{- if .Values.og_OpenGraph_DiscordEmbedOptions.ogtitlei }}
-      ogtitlei: {{ .Values.og_OpenGraph_DiscordEmbedOptions.ogtitlei }}
-    {{- end }}
-    {{- if .Values.og_OpenGraph_DiscordEmbedOptions.ogstitle }}
-      ogstitle
-    {{- end }}
-    {{- if .Values.og_OpenGraph_DiscordEmbedOptions.ogdesc }}
-      ogdesc: {{ .Values.og_OpenGraph_DiscordEmbedOptions.ogdesc }}
-    {{- end }}
-    {{- if .Values.og_OpenGraph_DiscordEmbedOptions.ogsite }}
-      ogsite: {{ .Values.og_OpenGraph_DiscordEmbedOptions.ogsite }}
-    {{- end }}
-    {{- if .Values.og_OpenGraph_DiscordEmbedOptions.tcolor }}
-      tcolor: {{ .Values.og_OpenGraph_DiscordEmbedOptions.tcolor }}
-    {{- end }}
-    {{- if .Values.og_OpenGraph_DiscordEmbedOptions.uqe }}
-      uqe
-    {{- end }}
-    {{- if .Values.uiOptions.grid }}
-      grid
-    {{- end }}
-    {{- if .Values.uiOptions.gsel }}
-      gsel
-    {{- end }}
-    {{- if .Values.uiOptions.localtime }}
-      localtime
-    {{- end }}
-    {{- if .Values.uiOptions.uifilesz }}
-      uifilesz: {{ .Values.uiOptions.uifilesz }}
-    {{- end }}
-    {{- if .Values.uiOptions.lang }}
-      lang: {{ .Values.uiOptions.lang }}
-    {{- end }}
-    {{- if .Values.uiOptions.theme }}
-      theme: {{ .Values.uiOptions.theme }}
-    {{- end }}
-    {{- if .Values.uiOptions.themes }}
-      themes: {{ .Values.uiOptions.themes }}
-    {{- end }}
-    {{- if .Values.uiOptions.auvol }}
-      auvol: {{ .Values.uiOptions.auvol }}
-    {{- end }}
-    {{- if .Values.uiOptions.sort }}
-      sort: {{ .Values.uiOptions.sort }}
-    {{- end }}
-    {{- if .Values.uiOptions.nsort }}
-      nsort
-    {{- end }}
-    {{- if .Values.uiOptions.hsortn }}
-      hsortn: {{ .Values.uiOptions.hsortn }}
-    {{- end }}
-    {{- if .Values.uiOptions.seedots }}
-      seedots
-    {{- end }}
-    {{- if .Values.uiOptions.qdel }}
-      qdel: {{ .Values.uiOptions.qdel }}
-    {{- end }}
-    {{- if .Values.uiOptions.unlist }}
-      unlist: {{ .Values.uiOptions.unlist }}
-    {{- end }}
-    {{- if .Values.uiOptions.favico }}
-      favico: {{ .Values.uiOptions.favico }}
-    {{- end }}
-    {{- if .Values.uiOptions.ufavico }}
-      ufavico: {{ .Values.uiOptions.ufavico }}
-    {{- end }}
-    {{- if .Values.uiOptions.extth }}
-      {{- range .Values.uiOptions.extth }}
-      extth: {{ . }}
-    {{- end }}
-    {{- if .Values.uiOptions.mpmc }}
-      mpmc: {{ .Values.uiOptions.mpmc }}
-    {{- end }}
-    {{- if .Values.uiOptions.notooltips }}
-      notooltips
-    {{- end }}
-    {{- if .Values.uiOptions.spinner }}
-      spinner: {{ .Values.uiOptions.spinner }}
-    {{- end }}
-    {{- if .Values.uiOptions.cssbrowser }}
-      cssbrowser: {{ .Values.uiOptions.cssbrowser }}
-    {{- end }}
-    {{- if .Values.uiOptions.jsbrowser }}
-      jsbrowser: {{ .Values.uiOptions.jsbrowser }}
-    {{- end }}
-    {{- if .Values.uiOptions.jsother }}
-      jsother: {{ .Values.uiOptions.jsother }}
-    {{- end }}
-    {{- if .Values.uiOptions.htmlhead }}
-      htmlhead: {{ .Values.uiOptions.htmlhead }}
-    {{- end }}
-    {{- if .Values.uiOptions.htmlheads }}
-      htmlheads: {{ .Values.uiOptions.htmlheads }}
-    {{- end }}
-    {{- if .Values.uiOptions.ih }}
-      ih
-    {{- end }}
-    {{- if .Values.uiOptions.textfiles }}
-      textfiles: {{ .Values.uiOptions.textfiles }}
-    {{- end }}
-    {{- if .Values.uiOptions.txtmax }}
-      txtmax: {{ .Values.uiOptions.txtmax }}
-    {{- end }}
-    {{- if .Values.uiOptions.doctitle }}
-      doctitle: {{ .Values.uiOptions.doctitle }}
-    {{- end }}
-    {{- if .Values.uiOptions.bname }}
-      bname: {{ .Values.uiOptions.bname }}
-    {{- end }}
-    {{- if .Values.uiOptions.pburl }}
-      pburl: {{ .Values.uiOptions.pburl }}
-    {{- end }}
-    {{- if .Values.uiOptions.ver }}
-      ver
-    {{- end }}
-    {{- if .Values.uiOptions.verwho }}
-      verwho: {{ .Values.uiOptions.verwho }}
-    {{- end }}
-    {{- if .Values.uiOptions.duwho }}
-      duwho: {{ .Values.uiOptions.duwho }}
-    {{- end }}
-    {{- if .Values.uiOptions.veriwho }}
-      veriwho: {{ .Values.uiOptions.veriwho }}
-    {{- end }}
-    {{- if .Values.uiOptions.duiwho }}
-      duiwho: {{ .Values.uiOptions.duiwho }}
-    {{- end }}
-    {{- if .Values.uiOptions.k304 }}
-      k304: {{ .Values.uiOptions.k304 }}
-    {{- end }}
-    {{- if .Values.uiOptions.no304 }}
-      no304: {{ .Values.uiOptions.no304 }}
-    {{- end }}
-    {{- if .Values.uiOptions.ctlre }}
-      ctlre: {{ .Values.uiOptions.ctlre }}
-    {{- end }}
-    {{- if .Values.uiOptions.mdsbf }}
-      mdsbf: {{ .Values.uiOptions.mdsbf }}
-    {{- end }}
-    {{- if .Values.uiOptions.lgsbf }}
-      lgsbf: {{ .Values.uiOptions.lgsbf }}
-    {{- end }}
-    {{- if .Values.uiOptions.mdsba }}
-      mdsba: {{ .Values.uiOptions.mdsba }}
-    {{- end }}
-    {{- if .Values.uiOptions.lgsba }}
-      lgsba: {{ .Values.uiOptions.lgsba }}
-    {{- end }}
-    {{- if .Values.uiOptions.nosbmd }}
-      nosbmd
-    {{- end }}
-    {{- if .Values.uiOptions.nosblg }}
-      nosblg
-    {{- end }}
-    {{- if .Values.uiOptions.uinombar }}
-      uinombar
-    {{- end }}
-    {{- if .Values.uiOptions.uinoacci }}
-      uinoacci
-    {{- end }}
-    {{- if .Values.uiOptions.uinosrvi }}
-      uinosrvi
-    {{- end }}
-    {{- if .Values.uiOptions.uinonav }}
-      uinonav
-    {{- end }}
-    {{- if .Values.uiOptions.uinotree }}
-      uinotree
-    {{- end }}
-    {{- if .Values.uiOptions.uinocpla }}
-      uinocpla
-    {{- end }}
-    {{- if .Values.uiOptions.uinolbar }}
-      uinolbar
-    {{- end }}
-    {{- if .Values.uiOptions.uinoctxb }}
-      uinoctxb
-    {{- end }}
-    {{- if .Values.uiOptions.uinorepl }}
-      uinorepl
-    {{- end }}
-    {{- if .Values.uiOptions.haveunlistc }}
-      haveunlistc
-    {{- end }}
-    {{- if .Values.debugOptions.vc }}
-      vc
-    {{- end }}
-    {{- if .Values.debugOptions.cgen }}
-      cgen
-    {{- end }}
-    {{- if .Values.debugOptions.deps }}
-      deps
-    {{- end }}
-    {{- if .Values.debugOptions.nosendfile }}
-      nosendfile
-    {{- end }}
-    {{- if .Values.debugOptions.noscandir }}
-      noscandir
-    {{- end }}
-    {{- if .Values.debugOptions.nofastboot }}
-      nofastboot
-    {{- end }}
-    {{- if .Values.debugOptions.nohtp }}
-      nohtp
-    {{- end }}
-    {{- if .Values.debugOptions.rmsck }}
-      rmsck
-    {{- end }}
-    {{- if .Values.debugOptions.srchdbg }}
-      srchdbg
-    {{- end }}
-    {{- if .Values.debugOptions.rclonemdns }}
-      rclonemdns
-    {{- end }}
-    {{- if .Values.debugOptions.stackmon }}
-      stackmon: {{ .Values.debugOptions.stackmon }}
-    {{- end }}
-    {{- if .Values.debugOptions.logthrs }}
-      logthrs: {{ .Values.debugOptions.logthrs }}
-    {{- end }}
-    {{- if .Values.debugOptions.logfk }}
-      logfk: {{ .Values.debugOptions.logfk }}
-    {{- end }}
-    {{- if .Values.debugOptions.bakflips }}
-      bakflips
-    {{- end }}
-    {{- if .Values.debugOptions.bfnc }}
-      bfnc: {{ .Values.debugOptions.bfnc }}
-    {{- end }}
-    {{- if .Values.debugOptions.bfdir }}
-      bfdir: {{ .Values.debugOptions.bfdir }}
-    {{- end }}
-    {{- if .Values.debugOptions.bflog }}
-      bflog: {{ .Values.debugOptions.bflog }}
-    {{- end }}
-    {{- if .Values.debugOptions.nocfgcmtwarn }}
-      nocfgcmtwarn
+    {{- range $k, $v := .Values.generalOptions }}
+      {{- if $v }}
+        {{- if list "c" "a" "v" "grp" "mime" | has $k }}
+          {{- range $v }}
+      {{ $k }}: {{ . }}
+          {{- end }}
+        {{- else if and (list "usernames" "ed" "mimes" "rmagic" "license" "version" "versionb" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.qrOptions }}
+      {{- if $v }}
+        {{- if list "qrfile" | has $k }}
+          {{- range $v }}
+      {{ $k }}: {{ . }}
+          {{- end }}
+        {{- else if and (list "qr" "qrs" "qrstdout" "qrstderr" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.filesystemOptions }}
+      {{- if $v }}
+      {{ $k }}: {{ $v }}}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.shareUrlOptions }}
+      {{- if $v }}
+        {{- if and (list "shrv" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.uploadOptions }}
+      {{- if $v }}
+        {{- if and (list "dotpart" "plainip" "nofpool" "usefpool" "wram" "dedup" "hardlink" "hardlinkonly" "reflink" "nodupe" "nodupem" "noclone" "nosnap" "rmpartial" "rand" "magic" "writeuplog" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.networkOptions }}
+      {{- if $v }}
+        {{- if and (list "ll" "httpnotcp" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.ssl_TlsOptions }}
+      {{- if $v }}
+        {{- if and (list "httponly" "httpsonly" "ssldbg" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.tlsCertificateGeneratorOptions }}
+      {{- if $v }}
+        {{- if and (list "nocrt" "crtexact" "crtnoip" "crtnolo" "crtnohn" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.idp_IdentityProvider_UserAuthenticationOptions }}
+      {{- if $v }}
+        {{- if list "idphusr" "idphmusr" "ipu" "ipr" | has $k }}
+          {{- range $v }}
+      {{ $k }}: {{ . }}
+          {{- end }}
+        {{- else if and (list "nobauth" "bauthlast" "noses" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.userChangeablePasswordsOptions }}
+      {{- if $v }}
+        {{- if list "chpwno" | has $k }}
+          {{- range $v }}
+      {{ $k }}: {{ . }}
+          {{- end }}
+        {{- else if and (list "chpw" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.zeroconfOptions }}
+      {{- if $v }}
+        {{- if and (list "z" "zv" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.zeroconfMdnsOptions_AlsoSeeHelpZm }}
+      {{- if $v }}
+        {{- if and (list "zm" "zm4" "zm6" "zmv" "zmvv" "zmnope" "zmnwa1" "zmmnic" "zmmsub" "zmnoneg" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.zeroconfSsdpOptions }}
+      {{- if $v }}
+        {{- if and (list "zs" "zsv" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.ftpOptions_TcpOnly_ }}
+      {{- if $v }}
+        {{- if and (list "ftpv" "ftp4" "ftpnoow" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.webdavOptions }}
+      {{- if $v }}
+        {{- if and (list "daw" "davinf" "davmac" "davrt" "davauth" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.tftpOptions_UdpOnly_ }}
+      {{- if $v }}
+        {{- if and (list "tftp4" "tftpv" "tftpvv" "tftpnofast" "tftpnols" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.smb_CifsOptions }}
+      {{- if $v }}
+        {{- if and (list "smb" "smbw" "smb1" "smbnwa1" "smbnwa2" "smba" "smbv" "smbvv" "smbvvv" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.opdsOptions }}
+      {{- if $v }}
+        {{- if and (list "opds" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.handlers_SeeHelpHandlers_ }}
+      {{- if $v }}
+        {{- if list "on404" "on403" | has $k }}
+          {{- range $v }}
+      {{ $k }}: {{ . }}
+          {{- end }}
+        {{- else if and (list "hothandlers" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.eventHooks_SeeHelpHooks_ }}
+      {{- if $v }}
+        {{- if list "xbu" "xau" "xiu" "xbc" "xac" "xbr" "xar" "xbd" "xad" "xm" "xban" | has $k }}
+          {{- range $v }}
+      {{ $k }}: {{ . }}
+          {{- end }}
+        {{- else if and (list "hookv" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.grafana_PrometheusMetricsEndpoint }}
+      {{- if $v }}
+        {{- if and (list "stats" "noshdd" "nosvol" "nosvst" "nosdup" "nosunf" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.yoloOptions }}
+      {{- if $v }}
+        {{- if and (list "allowcsrf" "cookielax" "nofnugg" "getmod" "woupreadme" "unsafestate" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.optOuts }}
+      {{- if $v }}
+        {{- if and (list "nw" "keepqem" "nodav" "nodel" "nomv" "nocp" "nofsabrt" "nth" "nih" "nid" "nb" "zipmaxu" "nozip" "notarcmp" "nolifetime" "nopipe" "notail" "nodbip" "nozls" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.safetyOptions }}
+      {{- if $v }}
+        {{- if and (list "ss" "sss" "xvol" "xdev" "nodotmv" "nodotren" "nologues" "noreadme" "vague403" "forcejs" "norobots" "earlyban" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.saltingOptions }}
+      {{- if $v }}
+        {{- if and (list "ahcli" "showahsalt" "showfksalt" "showdksalt" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.shutdownOptions }}
+      {{- if $v }}
+        {{- if and (list "ignebind" "ignebindall" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.loggingOptions }}
+      {{- if $v }}
+        {{- if and (list "q" "noansi" "ansi" "nologflush" "novoldump" "logutc" "logbadxml" "logconn" "loghtp" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.adminPanelOptions }}
+      {{- if $v }}
+        {{- if and (list "noreload" "norescan" "nostack" "noupspage" "nouplist" "upswhen" "stackv" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.thumbnailOptions }}
+      {{- if $v }}
+        {{- if and (list "nothumb" "novthumb" "noathumb" "thnojpg" "thnowebp" "thffjpg" "thffswr" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.transcodingOptions }}
+      {{- if $v }}
+        {{- if and (list "allowwav" "allowflac" "nocaf" "noowa" "noacode" "nobacode" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.tailingOptions_RealtimeStreamingOfAGrowingFile_ }}
+      {{- if $v }}
+      {{ $k }}: {{ $v }}}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.rssOptions }}
+      {{- if $v }}
+        {{- if and (list "rss" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.generalDbOptions }}
+      {{- if $v }}
+        {{- if and (list "e2d" "e2ds" "e2dsa" "e2v" "e2vu" "e2vp" "nodirsz" "redirsz" "nodhash" "redhash" "noforget" "xlink" "srchicase" "dotsrch" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.metadataDbOptions }}
+      {{- if $v }}
+        {{- if list "mtm" "mtp" | has $k }}
+          {{- range $v }}
+      {{ $k }}: {{ . }}
+          {{- end }}
+        {{- else if and (list "e2t" "e2ts" "e2tsr" "nomutagen" "nomtagff" "mtagv" "mtagvv" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.textfileOptions }}
+      {{- if $v }}
+        {{- if and (list "mdnobr" "emp" "exp" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.og_OpenGraph_DiscordEmbedOptions }}
+      {{- if $v }}
+        {{- if and (list "og" "ognohead" "ogstitle" "uqe" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.uiOptions }}
+      {{- if $v }}
+        {{- if list "extth" | has $k }}
+          {{- range $v }}
+      {{ $k }}: {{ . }}
+          {{- end }}
+        {{- else if and (list "grid" "gsel" "localtime" "nsort" "seedots" "dlni" "notooltips" "ih" "ver" "nosbmd" "nosblg" "uinombar" "uinoacci" "uinosrvi" "uinonav" "uinotree" "uinocpla" "uinolbar" "uinoctxb" "uinorepl" "haveunlistc" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+    {{- range $k, $v := .Values.debugOptions }}
+      {{- if $v }}
+        {{- if and (list "vc" "cgen" "deps" "nosendfile" "noscandir" "nofastboot" "nohtp" "rmsck" "srchdbg" "rclonemdns" "bakflips" "nocfgcmtwarn" | has $k) $v }}
+      {{ $k }}
+        {{- else }}
+      {{ $k }}: {{ $v }}}
+        {{- end }}
+      {{- end }}
     {{- end }}
     {{- range .Values.volumes }}
-        [{{ .httpURL }}]
+      [{{ .httpURL }}]
         {{ .mountPath }}
         accs:
-            {{ .permissions }}
+          {{ .permissions }}
         flags:
-      {{- if .volflags.uploads_General.dedup }}
-        dedup
-      {{- end }}
-      {{- if .volflags.uploads_General.hardlink }}
-        hardlink
-      {{- end }}
-      {{- if .volflags.uploads_General.hardlinkonly }}
-        hardlinkonly
-      {{- end }}
-      {{- if .volflags.uploads_General.reflink }}
-        reflink
-      {{- end }}
-      {{- if .volflags.uploads_General.safededup }}
-        safededup: {{ .volflags.uploads_General.safededup }}
-      {{- end }}
-      {{- if .volflags.uploads_General.noclone }}
-        noclone
-      {{- end }}
-      {{- if .volflags.uploads_General.nodupe }}
-        nodupe
-      {{- end }}
-      {{- if .volflags.uploads_General.nodupem }}
-        nodupem
-      {{- end }}
-      {{- if .volflags.uploads_General.chmod_d }}
-        chmod_d: {{ .volflags.uploads_General.chmod_d }}
-      {{- end }}
-      {{- if .volflags.uploads_General.chmod_f }}
-        chmod_f: {{ .volflags.uploads_General.chmod_f }}
-      {{- end }}
-      {{- if .volflags.uploads_General.uid }}
-        uid: {{ .volflags.uploads_General.uid }}
-      {{- end }}
-      {{- if .volflags.uploads_General.gid }}
-        gid: {{ .volflags.uploads_General.gid }}
-      {{- end }}
-      {{- if .volflags.uploads_General.wram }}
-        wram
-      {{- end }}
-      {{- if .volflags.uploads_General.sparse }}
-        sparse: {{ .volflags.uploads_General.sparse }}
-      {{- end }}
-      {{- if .volflags.uploads_General.nosparse }}
-        {{ .volflags.uploads_General.nosparse }}
-      {{- end }}
-      {{- if .volflags.uploads_General.rm_partial }}
-        rm_partial
-      {{- end }}
-      {{- if .volflags.uploads_General.daw }}
-        daw
-      {{- end }}
-      {{- if .volflags.uploads_General.nosub }}
-        nosub: {{ .volflags.uploads_General.nosub }}
-      {{- end }}
-      {{- if .volflags.uploads_General.magic }}
-        magic
-      {{- end }}
-      {{- if .volflags.uploads_General.put_name }}
-        put_name: {{ .volflags.uploads_General.put_name }}
-      {{- end }}
-      {{- if .volflags.uploads_General.put_ck }}
-        put_ck: {{ .volflags.uploads_General.put_ck }}
-      {{- end }}
-      {{- if .volflags.uploads_General.bup_ck }}
-        bup_ck: {{ .volflags.uploads_General.bup_ck }}
-      {{- end }}
-      {{- if .volflags.uploads_General.gz }}
-        gz
-      {{- end }}
-      {{- if .volflags.uploads_General.xz }}
-        xz
-      {{- end }}
-      {{- if .volflags.uploads_General.pk }}
-        pk: {{ .volflags.uploads_General.pk }}
-      {{- end }}
-      {{- if .volflags.uploadRules.maxn }}
-        maxn
-      {{- end }}
-      {{- if .volflags.uploadRules.maxb }}
-        maxb
-      {{- end }}
-      {{- if .volflags.uploadRules.vmaxb }}
-        vmaxb
-      {{- end }}
-      {{- if .volflags.uploadRules.vmaxn }}
-        vmaxn
-      {{- end }}
-      {{- if .volflags.uploadRules.medialinks }}
-        {{ .volflags.uploadRules.medialinks }}
-      {{- end }}
-      {{- if .volflags.uploadRules.wo_up_readme }}
-        wo_up_readme
-      {{- end }}
-      {{- if .volflags.uploadRules.rand }}
-        rand
-      {{- end }}
-      {{- if .volflags.uploadRules.nrand }}
-        nrand
-      {{- end }}
-      {{- if .volflags.uploadRules.u2ow }}
-        u2ow: {{ .volflags.uploadRules.u2ow }}
-      {{- end }}
-      {{- if .volflags.uploadRules.u2ts }}
-        u2ts: {{ .volflags.uploadRules.u2ts }}
-      {{- end }}
-      {{- if .volflags.uploadRules.u2abort }}
-        u2abort: {{ .volflags.uploadRules.u2abort }}
-      {{- end }}
-      {{- if .volflags.uploadRules.sz }}
-        sz: {{ .volflags.uploadRules.sz }}
-      {{- end }}
-      {{- if .volflags.uploadRules.df }}
-        df: {{ .volflags.uploadRules.df }}
-      {{- end }}
-      {{- if .volflags.uploadRotation.rotn }}
-        {{ .volflags.uploadRotation.rotn }}
-      {{- end }}
-      {{- if .volflags.uploadRotation.rotf }}
-        rotf: {{ .volflags.uploadRotation.rotf }}
-      {{- end }}
-      {{- if .volflags.uploadRotation.rotf_tz }}
-        rotf_tz: {{ .volflags.uploadRotation.rotf_tz }}
-      {{- end }}
-      {{- if .volflags.uploadRotation.lifetime }}
-        lifetime: {{ .volflags.uploadRotation.lifetime }}
-      {{- end }}
-      {{- if .volflags.database_General.e2d }}
-        e2d: {{ .volflags.database_General.e2d }}
-      {{- end }}
-      {{- if .volflags.database_General.e2ds }}
-        e2ds
-      {{- end }}
-      {{- if .volflags.database_General.e2dsa }}
-        e2dsa
-      {{- end }}
-      {{- if .volflags.database_General.e2t }}
-        e2t
-      {{- end }}
-      {{- if .volflags.database_General.e2ts }}
-        e2ts
-      {{- end }}
-      {{- if .volflags.database_General.e2tsr }}
-        e2tsr
-      {{- end }}
-      {{- if .volflags.database_General.d2ts }}
-        {{ .volflags.database_General.d2ts }}
-      {{- end }}
-      {{- if .volflags.database_General.e2v }}
-        e2v
-      {{- end }}
-      {{- if .volflags.database_General.e2vu }}
-        e2vu
-      {{- end }}
-      {{- if .volflags.database_General.e2vp }}
-        e2vp
-      {{- end }}
-      {{- if .volflags.database_General.d2ds }}
-        {{ .volflags.database_General.d2ds }}
-      {{- end }}
-      {{- if .volflags.database_General.d2t }}
-        {{ .volflags.database_General.d2t }}
-      {{- end }}
-      {{- if .volflags.database_General.d2v }}
-        {{ .volflags.database_General.d2v }}
-      {{- end }}
-      {{- if .volflags.database_General.d2d }}
-        {{ .volflags.database_General.d2d }}
-      {{- end }}
-      {{- if .volflags.database_General.hist }}
-        hist
-      {{- end }}
-      {{- if .volflags.database_General.dbpath }}
-        dbpath: {{ .volflags.database_General.dbpath }}
-      {{- end }}
-      {{- if .volflags.database_General.landmark }}
-        {{ .volflags.database_General.landmark }}
-      {{- end }}
-      {{- if .volflags.database_General.scan }}
-        scan
-      {{- end }}
-      {{- if .volflags.database_General.nohash }}
-        nohash: {{ .volflags.database_General.nohash }}
-      {{- end }}
-      {{- if .volflags.database_General.noidx }}
-        noidx: {{ .volflags.database_General.noidx }}
-      {{- end }}
-      {{- if .volflags.database_General.noforget }}
-        noforget
-      {{- end }}
-      {{- if .volflags.database_General.forget_ip }}
-        forget_ip: {{ .volflags.database_General.forget_ip }}
-      {{- end }}
-      {{- if .volflags.database_General.no_db_ip }}
-        no_db_ip
-      {{- end }}
-      {{- if .volflags.database_General.fat32 }}
-        {{ .volflags.database_General.fat32 }}
-      {{- end }}
-      {{- if .volflags.database_General.dbd }}
-        dbd: {{ .volflags.database_General.dbd }}
-      {{- end }}
-      {{- if .volflags.database_General.casechk }}
-        casechk: {{ .volflags.database_General.casechk }}
-      {{- end }}
-      {{- if .volflags.database_General.xlink }}
-        xlink
-      {{- end }}
-      {{- if .volflags.database_General.xdev }}
-        xdev
-      {{- end }}
-      {{- if .volflags.database_General.xvol }}
-        xvol
-      {{- end }}
-      {{- if .volflags.database_General.dotsrch }}
-        dotsrch
-      {{- end }}
-      {{- if .volflags.database_General.nodotsrch }}
-        nodotsrch
-      {{- end }}
-      {{- if .volflags.database_General.srch_excl }}
-        srch_excl: {{ .volflags.database_General.srch_excl }}
-      {{- end }}
-      {{- if .volflags.database_AudioTags.mte }}
-        mte: {{ .volflags.database_AudioTags.mte }}
-      {{- end }}
-      {{- if .volflags.database_AudioTags.mth }}
-        mth: {{ .volflags.database_AudioTags.mth }}
-      {{- end }}
-      {{- if .volflags.database_AudioTags.mtp }}
-        mtp
-      {{- end }}
-      {{- if .volflags.database_AudioTags.mtp }}
-        mtp
-      {{- end }}
-      {{- if .volflags.thumbnails.dthumb }}
-        dthumb
-      {{- end }}
-      {{- if .volflags.thumbnails.dvthumb }}
-        dvthumb
-      {{- end }}
-      {{- if .volflags.thumbnails.dathumb }}
-        dathumb
-      {{- end }}
-      {{- if .volflags.thumbnails.dithumb }}
-        {{ .volflags.thumbnails.dithumb }}
-      {{- end }}
-      {{- if .volflags.thumbnails.pngquant }}
-        {{ .volflags.thumbnails.pngquant }}
-      {{- end }}
-      {{- if .volflags.thumbnails.thsize }}
-        thsize: {{ .volflags.thumbnails.thsize }}
-      {{- end }}
-      {{- if .volflags.thumbnails.crop }}
-        crop: {{ .volflags.thumbnails.crop }}
-      {{- end }}
-      {{- if .volflags.thumbnails.th3x }}
-        th3x: {{ .volflags.thumbnails.th3x }}
-      {{- end }}
-      {{- if .volflags.thumbnails.convt }}
-        convt: {{ .volflags.thumbnails.convt }}
-      {{- end }}
-      {{- if .volflags.thumbnails.aconvt }}
-        aconvt: {{ .volflags.thumbnails.aconvt }}
-      {{- end }}
-      {{- if .volflags.thumbnails.th_spec_p }}
-        {{ .volflags.thumbnails.th_spec_p }}
-      {{- end }}
-      {{- if .volflags.thumbnails.ext_th }}
-        {{- range .volflags.thumbnails.ext_th }}
-        ext_th: {{ . }}
-      {{- end }}
-      {{- if .volflags.handlers.on404 }}
-        {{- range .volflags.handlers.on404 }}
-        on404: {{ . }}
-      {{- end }}
-      {{- if .volflags.handlers.on403 }}
-        {{- range .volflags.handlers.on403 }}
-        on403: {{ . }}
-      {{- end }}
-      {{- if .volflags.eventHooks.xbu }}
-        {{- range .volflags.eventHooks.xbu }}
-        xbu: {{ . }}
-      {{- end }}
-      {{- if .volflags.eventHooks.xau }}
-        {{- range .volflags.eventHooks.xau }}
-        xau: {{ . }}
-      {{- end }}
-      {{- if .volflags.eventHooks.xiu }}
-        {{- range .volflags.eventHooks.xiu }}
-        xiu: {{ . }}
-      {{- end }}
-      {{- if .volflags.eventHooks.xbc }}
-        {{- range .volflags.eventHooks.xbc }}
-        xbc: {{ . }}
-      {{- end }}
-      {{- if .volflags.eventHooks.xac }}
-        xac
-      {{- end }}
-      {{- if .volflags.eventHooks.xbr }}
-        {{- range .volflags.eventHooks.xbr }}
-        xbr: {{ . }}
-      {{- end }}
-      {{- if .volflags.eventHooks.xar }}
-        {{- range .volflags.eventHooks.xar }}
-        xar: {{ . }}
-      {{- end }}
-      {{- if .volflags.eventHooks.xbd }}
-        {{- range .volflags.eventHooks.xbd }}
-        xbd: {{ . }}
-      {{- end }}
-      {{- if .volflags.eventHooks.xad }}
-        {{- range .volflags.eventHooks.xad }}
-        xad: {{ . }}
-      {{- end }}
-      {{- if .volflags.eventHooks.xm }}
-        xm: {{ .volflags.eventHooks.xm }}
-      {{- end }}
-      {{- if .volflags.eventHooks.xban }}
-        {{- range .volflags.eventHooks.xban }}
-        xban: {{ . }}
-      {{- end }}
-      {{- if .volflags.clientAndUx.grid }}
-        grid
-      {{- end }}
-      {{- if .volflags.clientAndUx.gsel }}
-        gsel
-      {{- end }}
-      {{- if .volflags.clientAndUx.sort }}
-        sort: {{ .volflags.clientAndUx.sort }}
-      {{- end }}
-      {{- if .volflags.clientAndUx.nsort }}
-        nsort
-      {{- end }}
-      {{- if .volflags.clientAndUx.hsortn }}
-        hsortn: {{ .volflags.clientAndUx.hsortn }}
-      {{- end }}
-      {{- if .volflags.clientAndUx.ufavico }}
-        ufavico: {{ .volflags.clientAndUx.ufavico }}
-      {{- end }}
-      {{- if .volflags.clientAndUx.unlist }}
-        unlist: {{ .volflags.clientAndUx.unlist }}
-      {{- end }}
-      {{- if .volflags.clientAndUx.html_head }}
-        html_head: {{ .volflags.clientAndUx.html_head }}
-      {{- end }}
-      {{- if .volflags.clientAndUx.html_head_s }}
-        html_head_s: {{ .volflags.clientAndUx.html_head_s }}
-      {{- end }}
-      {{- if .volflags.clientAndUx.tcolor }}
-        tcolor: {{ .volflags.clientAndUx.tcolor }}
-      {{- end }}
-      {{- if .volflags.clientAndUx.nodirsz }}
-        nodirsz
-      {{- end }}
-      {{- if .volflags.clientAndUx.du_who }}
-        du_who: {{ .volflags.clientAndUx.du_who }}
-      {{- end }}
-      {{- if .volflags.clientAndUx.robots }}
-        robots: {{ .volflags.clientAndUx.robots }}
-      {{- end }}
-      {{- if .volflags.clientAndUx.norobots }}
-        norobots
-      {{- end }}
-      {{- if .volflags.clientAndUx.unlistcr }}
-        {{ .volflags.clientAndUx.unlistcr }}
-      {{- end }}
-      {{- if .volflags.clientAndUx.unlistcw }}
-        {{ .volflags.clientAndUx.unlistcw }}
-      {{- end }}
-      {{- if .volflags.clientAndUx.no_sb_md }}
-        no_sb_md
-      {{- end }}
-      {{- if .volflags.clientAndUx.no_sb_lg }}
-        no_sb_lg
-      {{- end }}
-      {{- if .volflags.clientAndUx.sb_md }}
-        sb_md
-      {{- end }}
-      {{- if .volflags.clientAndUx.sb_lg }}
-        sb_lg
-      {{- end }}
-      {{- if .volflags.clientAndUx.md_sbf }}
-        md_sbf: {{ .volflags.clientAndUx.md_sbf }}
-      {{- end }}
-      {{- if .volflags.clientAndUx.lg_sbf }}
-        lg_sbf: {{ .volflags.clientAndUx.lg_sbf }}
-      {{- end }}
-      {{- if .volflags.clientAndUx.md_sba }}
-        md_sba: {{ .volflags.clientAndUx.md_sba }}
-      {{- end }}
-      {{- if .volflags.clientAndUx.lg_sba }}
-        lg_sba: {{ .volflags.clientAndUx.lg_sba }}
-      {{- end }}
-      {{- if .volflags.clientAndUx.nohtml }}
-        {{ .volflags.clientAndUx.nohtml }}
-      {{- end }}
-      {{- if .volflags.clientAndUx.ui_noacci }}
-        ui_noacci
-      {{- end }}
-      {{- if .volflags.clientAndUx.ui_nocpla }}
-        ui_nocpla
-      {{- end }}
-      {{- if .volflags.clientAndUx.ui_nolbar }}
-        ui_nolbar
-      {{- end }}
-      {{- if .volflags.clientAndUx.ui_nombar }}
-        ui_nombar
-      {{- end }}
-      {{- if .volflags.clientAndUx.ui_nonav }}
-        ui_nonav
-      {{- end }}
-      {{- if .volflags.clientAndUx.ui_notree }}
-        {{ .volflags.clientAndUx.ui_notree }}
-      {{- end }}
-      {{- if .volflags.clientAndUx.ui_norepl }}
-        ui_norepl
-      {{- end }}
-      {{- if .volflags.clientAndUx.ui_nosrvi }}
-        ui_nosrvi
-      {{- end }}
-      {{- if .volflags.clientAndUx.ui_noctxb }}
-        ui_noctxb
-      {{- end }}
-      {{- if .volflags.opengraph_DiscordEmbeds_.og }}
-        og
-      {{- end }}
-      {{- if .volflags.opengraph_DiscordEmbeds_.og_site }}
-        og_site: {{ .volflags.opengraph_DiscordEmbeds_.og_site }}
-      {{- end }}
-      {{- if .volflags.opengraph_DiscordEmbeds_.og_desc }}
-        og_desc: {{ .volflags.opengraph_DiscordEmbeds_.og_desc }}
-      {{- end }}
-      {{- if .volflags.opengraph_DiscordEmbeds_.og_th }}
-        og_th: {{ .volflags.opengraph_DiscordEmbeds_.og_th }}
-      {{- end }}
-      {{- if .volflags.opengraph_DiscordEmbeds_.og_title_a }}
-        og_title_a: {{ .volflags.opengraph_DiscordEmbeds_.og_title_a }}
-      {{- end }}
-      {{- if .volflags.opengraph_DiscordEmbeds_.og_title_v }}
-        og_title_v: {{ .volflags.opengraph_DiscordEmbeds_.og_title_v }}
-      {{- end }}
-      {{- if .volflags.opengraph_DiscordEmbeds_.og_title_i }}
-        og_title_i: {{ .volflags.opengraph_DiscordEmbeds_.og_title_i }}
-      {{- end }}
-      {{- if .volflags.opengraph_DiscordEmbeds_.og_title }}
-        og_title: {{ .volflags.opengraph_DiscordEmbeds_.og_title }}
-      {{- end }}
-      {{- if .volflags.opengraph_DiscordEmbeds_.og_s_title }}
-        og_s_title
-      {{- end }}
-      {{- if .volflags.opengraph_DiscordEmbeds_.og_tpl }}
-        og_tpl: {{ .volflags.opengraph_DiscordEmbeds_.og_tpl }}
-      {{- end }}
-      {{- if .volflags.opengraph_DiscordEmbeds_.og_no_head }}
-        og_no_head
-      {{- end }}
-      {{- if .volflags.opengraph_DiscordEmbeds_.og_ua }}
-        og_ua: {{ .volflags.opengraph_DiscordEmbeds_.og_ua }}
-      {{- end }}
-      {{- if .volflags.opds.opds }}
-        opds
-      {{- end }}
-      {{- if .volflags.opds.opds_exts }}
-        opds_exts: {{ .volflags.opds.opds_exts }}
-      {{- end }}
-      {{- if .volflags.textfiles.md_no_br }}
-        md_no_br
-      {{- end }}
-      {{- if .volflags.textfiles.md_hist }}
-        md_hist: {{ .volflags.textfiles.md_hist }}
-      {{- end }}
-      {{- if .volflags.textfiles.exp }}
-        exp
-      {{- end }}
-      {{- if .volflags.textfiles.exp_md }}
-        exp_md: {{ .volflags.textfiles.exp_md }}
-      {{- end }}
-      {{- if .volflags.textfiles.exp_lg }}
-        exp_lg: {{ .volflags.textfiles.exp_lg }}
-      {{- end }}
-      {{- if .volflags.textfiles.txt_eol }}
-        txt_eol: {{ .volflags.textfiles.txt_eol }}
-      {{- end }}
-      {{- if .volflags.tailing.notail }}
-        notail
-      {{- end }}
-      {{- if .volflags.tailing.tail_fd }}
-        tail_fd: {{ .volflags.tailing.tail_fd }}
-      {{- end }}
-      {{- if .volflags.tailing.tail_rate }}
-        tail_rate: {{ .volflags.tailing.tail_rate }}
-      {{- end }}
-      {{- if .volflags.tailing.tail_tmax }}
-        tail_tmax: {{ .volflags.tailing.tail_tmax }}
-      {{- end }}
-      {{- if .volflags.tailing.tail_who }}
-        tail_who: {{ .volflags.tailing.tail_who }}
-      {{- end }}
-      {{- if .volflags.others.dots }}
-        dots
-      {{- end }}
-      {{- if .volflags.others.fk }}
-        fk: {{ .volflags.others.fk }}
-      {{- end }}
-      {{- if .volflags.others.fka }}
-        {{ .volflags.others.fka }}
-      {{- end }}
-      {{- if .volflags.others.dk }}
-        dk: {{ .volflags.others.dk }}
-      {{- end }}
-      {{- if .volflags.others.dks }}
-        {{ .volflags.others.dks }}
-      {{- end }}
-      {{- if .volflags.others.dky }}
-        {{ .volflags.others.dky }}
-      {{- end }}
-      {{- if .volflags.others.rss }}
-        rss
-      {{- end }}
-      {{- if .volflags.others.rmagic }}
-        rmagic
-      {{- end }}
-      {{- if .volflags.others.shr_who }}
-        shr_who: {{ .volflags.others.shr_who }}
-      {{- end }}
-      {{- if .volflags.others.unp_who }}
-        unp_who: {{ .volflags.others.unp_who }}
-      {{- end }}
-      {{- if .volflags.others.ups_who }}
-        ups_who: {{ .volflags.others.ups_who }}
-      {{- end }}
-      {{- if .volflags.others.zip_who }}
-        zip_who: {{ .volflags.others.zip_who }}
-      {{- end }}
-      {{- if .volflags.others.zipmaxn }}
-        zipmaxn: {{ .volflags.others.zipmaxn }}
-      {{- end }}
-      {{- if .volflags.others.zipmaxs }}
-        zipmaxs: {{ .volflags.others.zipmaxs }}
-      {{- end }}
-      {{- if .volflags.others.zipmaxt }}
-        zipmaxt: {{ .volflags.others.zipmaxt }}
-      {{- end }}
-      {{- if .volflags.others.zipmaxu }}
-        zipmaxu
-      {{- end }}
-      {{- if .volflags.others.nopipe }}
-        nopipe
-      {{- end }}
-      {{- if .volflags.others.mv_retry }}
-        mv_retry: {{ .volflags.others.mv_retry }}
-      {{- end }}
-      {{- if .volflags.others.rm_retry }}
-        rm_retry: {{ .volflags.others.rm_retry }}
-      {{- end }}
-      {{- if .volflags.others.davauth }}
-        davauth
-      {{- end }}
-      {{- if .volflags.others.davrt }}
-        davrt
-      {{- end }}
+        {{- range $k, $v := .volflags.uploads_General }}
+          {{- if $v }}
+            {{- if and (list "dedup" "hardlink" "hardlinkonly" "reflink" "noclone" "nodupe" "nodupem" "wram" "rm_partial" "daw" "magic" "gz" "xz" | has $k) $v }}
+          {{ $k }}
+            {{- else if and (list "nosparse" | has $k) $v }}
+          {{ $v }}
+            {{- else }}
+          {{ $k }}: {{ $v }}}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        {{- range $k, $v := .volflags.uploadRules }}
+          {{- if $v }}
+            {{- if and (list "maxn" "maxb" "vmaxb" "vmaxn" "wo_up_readme" "rand" "nrand" | has $k) $v }}
+          {{ $k }}
+            {{- else if and (list "medialinks" | has $k) $v }}
+          {{ $v }}
+            {{- else }}
+          {{ $k }}: {{ $v }}}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        {{- range $k, $v := .volflags.uploadRotation }}
+          {{- if $v }}
+            {{- if and (list "rotn" | has $k) $v }}
+          {{ $v }}
+            {{- else }}
+          {{ $k }}: {{ $v }}}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        {{- range $k, $v := .volflags.database_General }}
+          {{- if $v }}
+            {{- if and (list "e2ds" "e2dsa" "e2t" "e2ts" "e2tsr" "e2v" "e2vu" "e2vp" "hist" "scan" "noforget" "no_db_ip" "xlink" "xdev" "xvol" "dotsrch" "nodotsrch" | has $k) $v }}
+          {{ $k }}
+            {{- else if and (list "d2ts" "d2ds" "d2t" "d2v" "d2d" "landmark" "fat32" | has $k) $v }}
+          {{ $v }}
+            {{- else }}
+          {{ $k }}: {{ $v }}}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        {{- range $k, $v := .volflags.database_AudioTags }}
+          {{- if $v }}
+            {{- if and (list "mtp" "mtp" | has $k) $v }}
+          {{ $k }}
+            {{- else }}
+          {{ $k }}: {{ $v }}}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        {{- range $k, $v := .volflags.thumbnails }}
+          {{- if $v }}
+            {{- if list "ext_th" | has $k }}
+              {{- range $v }}
+          {{ $k }}: {{ . }}
+              {{- end }}
+            {{- else if and (list "dthumb" "dvthumb" "dathumb" | has $k) $v }}
+          {{ $k }}
+            {{- else if and (list "dithumb" "pngquant" "th_spec_p" | has $k) $v }}
+          {{ $v }}
+            {{- else }}
+          {{ $k }}: {{ $v }}}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        {{- range $k, $v := .volflags.handlers }}
+          {{- if $v }}
+            {{- if list "on404" "on403" | has $k }}
+              {{- range $v }}
+          {{ $k }}: {{ . }}
+              {{- end }}
+            {{- else }}
+          {{ $k }}: {{ $v }}}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        {{- range $k, $v := .volflags.eventHooks }}
+          {{- if $v }}
+            {{- if list "xbu" "xau" "xiu" "xbc" "xbr" "xar" "xbd" "xad" "xban" | has $k }}
+              {{- range $v }}
+          {{ $k }}: {{ . }}
+              {{- end }}
+            {{- else if and (list "xac" | has $k) $v }}
+          {{ $k }}
+            {{- else }}
+          {{ $k }}: {{ $v }}}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        {{- range $k, $v := .volflags.clientAndUx }}
+          {{- if $v }}
+            {{- if and (list "grid" "gsel" "nsort" "dlni" "nodirsz" "norobots" "no_sb_md" "no_sb_lg" "sb_md" "sb_lg" "ui_noacci" "ui_nocpla" "ui_nolbar" "ui_nombar" "ui_nonav" "ui_norepl" "ui_nosrvi" "ui_noctxb" | has $k) $v }}
+          {{ $k }}
+            {{- else if and (list "unlistcr" "unlistcw" "nohtml" "ui_notree" | has $k) $v }}
+          {{ $v }}
+            {{- else }}
+          {{ $k }}: {{ $v }}}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        {{- range $k, $v := .volflags.opengraph_DiscordEmbeds_ }}
+          {{- if $v }}
+            {{- if and (list "og" "og_s_title" "og_no_head" | has $k) $v }}
+          {{ $k }}
+            {{- else }}
+          {{ $k }}: {{ $v }}}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        {{- range $k, $v := .volflags.opds }}
+          {{- if $v }}
+            {{- if and (list "opds" | has $k) $v }}
+          {{ $k }}
+            {{- else }}
+          {{ $k }}: {{ $v }}}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        {{- range $k, $v := .volflags.textfiles }}
+          {{- if $v }}
+            {{- if and (list "md_no_br" "exp" | has $k) $v }}
+          {{ $k }}
+            {{- else }}
+          {{ $k }}: {{ $v }}}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        {{- range $k, $v := .volflags.tailing }}
+          {{- if $v }}
+            {{- if and (list "notail" | has $k) $v }}
+          {{ $k }}
+            {{- else }}
+          {{ $k }}: {{ $v }}}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        {{- range $k, $v := .volflags.others }}
+          {{- if $v }}
+            {{- if and (list "dots" "rss" "rmagic" "zipmaxu" "nopipe" "davauth" "davrt" | has $k) $v }}
+          {{ $k }}
+            {{- else if and (list "fka" "dks" "dky" | has $k) $v }}
+          {{ $v }}
+            {{- else }}
+          {{ $k }}: {{ $v }}}
+            {{- end }}
+          {{- end }}
+        {{- end }}
     {{- end }}

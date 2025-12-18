@@ -2,7 +2,6 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: {{ include "copyparty-helm.fullname" . }}-sts
-  namespace: {{ .Values.namespace | default .Release.namespace }}
   labels:
     {{- include "copyparty-helm.labels" . | nindent 4 }}
 spec:
@@ -76,11 +75,7 @@ spec:
         - name: {{ .name }}
           persistentVolumeClaim:
             claimName: {{ .name }}-pvc
-            
         {{- end }}
-      {{- with .Values.volumes }}
-        {{- toYaml . | nindent 8 }}
-      {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
@@ -93,20 +88,4 @@ spec:
       tolerations:
         {{- toYaml . | nindent 8 }}
       {{- end }}
----
-{{- range .Values.volumes }}
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: {{ .name }}-pvc
-  namespace: {{ .Values.namespace | default .Release.namespace }}
-spec:
-  storageClassName: {{ .storageClass }}
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: {{ .resources.requests.storage }}
-    limits: 
-      storage:  {{ .volflags.uploadRules.vmaxb  }}
-{{- end }}
+
